@@ -67,6 +67,16 @@
   height: 54px;
 }
 
+.forgot {
+  align-self: flex-end;
+  min-height: var(--tap-target);
+  display: flex;
+  align-items: center;
+  margin: -6px 0 -14px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
 .submit {
   margin-top: 6px;
 }

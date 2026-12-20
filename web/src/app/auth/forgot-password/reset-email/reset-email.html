@@ -1,0 +1,39 @@
+<div class="screen">
+  <app-reset-header [step]="1" backLink="/login" backLabel="Back to log in" />
+
+  <div class="intro">
+    <h1 class="title" appFocusOnShow>Forgot your<br />password?</h1>
+    <p class="sub">It happens. Pop in the email on your account and we’ll send you a code.</p>
+  </div>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (error(); as message) {
+      <div class="ct-alert" role="alert">{{ message }}</div>
+    }
+
+    <div class="ct-field">
+      <label class="ct-label" for="rs-email">Email</label>
+      <input
+        class="ct-input"
+        id="rs-email"
+        type="email"
+        autocomplete="email"
+        autocapitalize="none"
+        spellcheck="false"
+        placeholder="you@example.com"
+        formControlName="email"
+        [attr.aria-invalid]="!!fieldError()"
+        [attr.aria-describedby]="fieldError() ? 'rs-email-error' : null"
+      />
+      @if (fieldError(); as message) {
+        <div class="ct-hint ct-hint--error" id="rs-email-error" role="alert">{{ message }}</div>
+      }
+    </div>
+
+    <button class="ct-btn ct-btn--block submit" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Sending…' : 'Send code' }}
+    </button>
+  </form>
+
+  <p class="switch">Remembered it? <a routerLink="/login">Log in</a></p>
+</div>

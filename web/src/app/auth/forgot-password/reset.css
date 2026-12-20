@@ -1,0 +1,65 @@
+/* Shared by the password reset screens. */
+
+.screen {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-6) 0;
+}
+
+.title {
+  font: 700 34px/1.05 var(--font-display);
+  letter-spacing: -0.5px;
+}
+
+/* Focused only to announce the step, so it needs no ring. */
+.title:focus {
+  outline: none;
+}
+
+.sub {
+  line-height: 1.55;
+  color: var(--cocoa-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px var(--space-6) 0;
+}
+
+.ct-input {
+  height: 52px;
+}
+
+.submit {
+  margin-top: 6px;
+}
+
+.switch {
+  margin-top: auto;
+  padding: var(--space-8) var(--space-6) 36px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--cocoa-muted);
+}
+
+.switch a {
+  font-weight: 800;
+}
+
+@media (min-width: 768px) {
+  .screen {
+    min-height: auto;
+    padding-top: var(--space-8);
+  }
+}

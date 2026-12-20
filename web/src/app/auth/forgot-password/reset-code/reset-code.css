@@ -1,0 +1,47 @@
+.email {
+  font-weight: 800;
+  color: var(--cocoa);
+  overflow-wrap: anywhere;
+}
+
+.ct-input.code {
+  height: 64px;
+  font: 700 28px/1.2 var(--font-display);
+  letter-spacing: 14px;
+  text-align: center;
+}
+
+.resend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--space-1);
+  padding: 14px var(--space-6) 0;
+  font-size: 15px;
+  color: var(--cocoa-muted);
+}
+
+.resend button {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-1);
+  border: none;
+  background: none;
+  font-weight: 800;
+  color: var(--tomato);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.resend button:disabled {
+  color: var(--cocoa-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.confirmation {
+  padding: 0 var(--space-6) var(--space-8);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
