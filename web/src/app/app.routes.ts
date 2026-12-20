@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { passwordResetRoute } from './auth/forgot-password/password-reset.routes';
 import { HOME_URL, signedInGuard, signedOutGuard } from './core/auth/auth.guards';
 
 export const routes: Routes = [
@@ -14,6 +15,7 @@ export const routes: Routes = [
     canActivate: [signedOutGuard],
     loadComponent: () => import('./auth/register/register').then((m) => m.Register),
   },
+  passwordResetRoute,
   {
     path: '',
     canActivate: [signedInGuard],

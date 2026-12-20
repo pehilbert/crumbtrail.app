@@ -1,0 +1,57 @@
+<div class="screen">
+  <app-reset-header [step]="2" backLink="/forgot-password" />
+
+  <div class="intro">
+    <h1 class="title" appFocusOnShow>Check your<br />inbox</h1>
+    <p class="sub">
+      We sent a 6-digit code to <span class="email">{{ flow.email() }}</span>.
+    </p>
+  </div>
+
+  <form class="form" (submit)="submit($event)" novalidate>
+    @if (error(); as message) {
+      <div class="ct-alert" role="alert">{{ message }}</div>
+    }
+
+    <div class="ct-field">
+      <label class="ct-label" for="rs-code">Code</label>
+      <input
+        #input
+        class="ct-input code"
+        id="rs-code"
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        [attr.maxlength]="codeLength"
+        placeholder="000000"
+        aria-describedby="rs-code-hint"
+        [value]="code()"
+        (input)="onInput(input)"
+        (paste)="onPaste($event, input)"
+      />
+      <div class="ct-hint" id="rs-code-hint">Not there? Check your spam.</div>
+    </div>
+
+    <button
+      class="ct-btn ct-btn--block submit"
+      type="submit"
+      [disabled]="submitting() || code().length !== codeLength"
+    >
+      {{ submitting() ? 'Checking…' : 'Continue' }}
+    </button>
+  </form>
+
+  <div class="resend">
+    <span>Didn’t get it?</span>
+    <button type="button" [disabled]="resending() || flow.resendIn() > 0" (click)="resend()">
+      @if (resending()) {
+        Sending…
+      } @else if (flow.resendIn() > 0) {
+        Send a new code in {{ flow.resendIn() }}s
+      } @else {
+        Send a new code
+      }
+    </button>
+  </div>
+  <p class="confirmation" role="status">{{ confirmation() }}</p>
+</div>

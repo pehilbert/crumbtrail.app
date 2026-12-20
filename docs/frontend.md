@@ -58,7 +58,8 @@ The API's contract is in [api/endpoints/auth.txt](api/endpoints/auth.txt). The f
   - `authInterceptor` adds `Authorization: Bearer` to `/api/v1` calls. Auth calls are marked with the `AUTH_CALL` context token, so they skip the interceptor: a 401 from login must not trigger a refresh.
   - After login, registration or a refresh for a new user, `AuthService` loads `GET /users/me` itself, with the new token and outside the interceptor, so a 401 there can't wait on the refresh it's part of.
   - If a request got a 401 but the token has already changed since it was sent (another request refreshed first), it retries with the new token without refreshing again.
-  - `signedInGuard` protects the app shell and sends signed-out users to `/login?returnUrl=…`; only same-app paths are followed. `signedOutGuard` keeps signed-in users off login and register.
+  - `signedInGuard` protects the app shell and sends signed-out users to `/login?returnUrl=…`; only same-app paths are followed. `signedOutGuard` keeps signed-in users off login, register and password reset.
+  - Password reset (see [password-reset.md](password-reset.md)) stays outside `AuthService`: its reset token is not an access token.
 - **Logout and deactivation:** logout calls the API (best effort) and always clears local state. Deactivation (`DELETE /users/{id}`) ends every session on the API, so the app only clears its local state afterwards.
 
 ### Avoiding XSS
