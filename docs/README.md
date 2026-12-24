@@ -7,12 +7,13 @@ Reference material for building the Crumbtrail frontend.
 Feature docs:
 
 - [password-reset.md](password-reset.md): the "Forgot password?" flow (Phase 1), its mockups and how it uses the API.
+- [email-verification.md](email-verification.md): the `/verify` page, and the "Verify email" button and "email verified" tag on the profile (Phase 1).
 
 ## API (`api/`)
 
 A copy of the design docs from [crumbtrail.api](https://github.com/pehilbert/crumbtrail.api). The API repo is the source of truth; these copies are here so they can be read offline and next to the code.
 
-- **Copied from:** branch `dev`, commit `9139f7d` (2026-12-19).
+- **Copied from:** branch `dev`, commit `9139f7d` (2026-12-19), plus the uncommitted email verification docs from the API's `feat/email-verification` branch (2026-12-24): `endpoints/email_verification.txt`, `endpoints/users.txt`, `model/user.txt`, `services/mail.txt` and `openapi.json`. Copy them again once that branch is merged, and note its commit here.
 - **Don't edit these files here.** Change the docs in the API repo, then copy them over again.
 
 | File | What it covers |

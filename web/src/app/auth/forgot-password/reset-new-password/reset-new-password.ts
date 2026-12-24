@@ -6,10 +6,10 @@ import { Router } from '@angular/router';
 import { errorMessage } from '../../../core/api';
 import { PasswordResetService } from '../../../core/auth/password-reset.service';
 import { matches } from '../../../core/users/validators';
-import { FocusOnShow } from '../focus-on-show';
+import { FocusOnShow } from '../../../ui/focus-on-show';
 import { PasswordResetFlow } from '../password-reset-flow';
 import { ResetHeader } from '../reset-header';
-import { retryAfter } from '../retry-after';
+import { retryAfter } from '../../../core/retry-after';
 
 type Field = 'password' | 'confirmPassword';
 

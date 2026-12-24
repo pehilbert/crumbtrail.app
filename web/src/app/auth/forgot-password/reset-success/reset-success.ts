@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FocusOnShow } from '../focus-on-show';
+import { FocusOnShow } from '../../../ui/focus-on-show';
 
 /** Shown after the password is changed. */
 @Component({

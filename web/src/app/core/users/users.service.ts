@@ -12,6 +12,11 @@ import { PrivateProfile, PrivateProfileDto, ProfileUpdate, toPrivateProfile } fr
 export class UsersService {
   private readonly http = inject(HttpClient);
 
+  /** The signed-in user's current profile, for refreshing the copy `AuthService` caches. */
+  me(): Observable<PrivateProfile> {
+    return this.http.get<PrivateProfileDto>(`${API_BASE}/users/me`).pipe(map(toPrivateProfile));
+  }
+
   update(id: string, changes: ProfileUpdate): Observable<PrivateProfile> {
     return this.http
       .patch<PrivateProfileDto>(`${API_BASE}/users/${encodeURIComponent(id)}`, changes)
