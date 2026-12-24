@@ -6,6 +6,8 @@ export interface PublicProfile {
   lastName: string;
   pronouns: string | null;
   joinDate: Date;
+  /** The user controls this email address. It doesn't mean anyone checked who they are. */
+  emailVerified: boolean;
 }
 
 /** The private profile, only ever returned to the user themselves. */

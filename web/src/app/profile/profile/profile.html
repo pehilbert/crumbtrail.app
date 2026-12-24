@@ -23,13 +23,51 @@
           @if (user.pronouns) {
             <span class="pronouns">{{ user.pronouns }}</span>
           }
+          @if (user.emailVerified) {
+            <span class="verified">
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 13l4.5 4.5L19 7.5" />
+              </svg>
+              email verified
+            </span>
+          }
         </div>
       </div>
     </header>
 
     <div class="actions">
       <a class="ct-btn ct-btn--outline ct-btn--sm" routerLink="/profile/edit">Edit profile</a>
+      @if (!user.emailVerified) {
+        <button
+          type="button"
+          class="ct-btn ct-btn--soft ct-btn--sm"
+          [disabled]="verifyDisabled()"
+          (click)="sendVerification()"
+        >
+          {{ verifyLabel() }}
+        </button>
+      }
     </div>
+    @if (!user.emailVerified) {
+      @if (verifyError(); as message) {
+        <div class="ct-alert verify__alert" role="alert">{{ message }}</div>
+      }
+      <div class="verify__status" role="status">
+        @if (sent()) {
+          Check <strong>{{ user.email }}</strong> for your link. Not there? Check your spam.
+        }
+      </div>
+    }
 
     <div class="stats">
       <div class="stat">

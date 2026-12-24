@@ -1,0 +1,111 @@
+.screen {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  height: 360px;
+  flex-shrink: 0;
+  background: var(--butter);
+  border-radius: 0 0 48px 48px;
+}
+
+.hero__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.trail {
+  stroke: var(--cocoa);
+  opacity: 0.35;
+}
+
+.cookie {
+  fill: var(--butter-deep);
+}
+
+.bite {
+  fill: var(--butter);
+}
+
+.crumb {
+  stroke: var(--cocoa);
+  stroke-opacity: 0.15;
+}
+
+.chip {
+  fill: var(--cocoa);
+}
+
+.check {
+  stroke: var(--cocoa);
+}
+
+/* The ring of crumbs turns around the cookie's centre, once every 1.4 seconds. */
+.spin {
+  transform-origin: 250px 170px;
+  animation: spin 1.4s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 36px var(--space-6) 0;
+}
+
+.title {
+  font: 700 34px/1.05 var(--font-display);
+  letter-spacing: -0.5px;
+}
+
+/* Focused only to announce the result, so it needs no ring. */
+.title:focus {
+  outline: none;
+}
+
+.sub {
+  line-height: 1.55;
+  color: var(--cocoa-muted);
+}
+
+.link {
+  font-weight: 800;
+}
+
+.actions {
+  padding: 28px var(--space-6) var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .screen {
+    min-height: auto;
+    padding-top: var(--space-8);
+  }
+
+  .hero {
+    border-radius: 48px;
+  }
+}

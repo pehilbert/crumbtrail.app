@@ -40,3 +40,8 @@ export interface PresentCodeResponse {
 export interface ResetPasswordRequest {
   password: string;
 }
+
+/** POST /auth/request-email-verification */
+export interface RequestEmailVerificationRequest {
+  email: string;
+}

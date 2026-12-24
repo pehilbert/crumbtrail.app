@@ -17,6 +17,13 @@ export const routes: Routes = [
   },
   passwordResetRoute,
   {
+    // No guard: the link must work signed out, and a signed-in user mustn't be sent away
+    // before it has been checked.
+    path: 'verify',
+    title: 'Verify email · crumbtrail',
+    loadComponent: () => import('./auth/verify/verify').then((m) => m.Verify),
+  },
+  {
     path: '',
     canActivate: [signedInGuard],
     canActivateChild: [signedInGuard],
