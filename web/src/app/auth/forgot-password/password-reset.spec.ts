@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { Component } from '@angular/core';
+import { ApplicationRef, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -15,10 +15,14 @@ const PRESENT = '/api/v1/auth/present-code';
 const RESET = '/api/v1/auth/reset-password';
 const NO_CONTENT = { status: 204, statusText: 'No Content' };
 
-/** Lets promises, navigation and rendering finish, without advancing a fake clock. */
+/**
+ * Lets promises, navigation and rendering finish, without advancing a fake clock. It waits for
+ * the app to be stable, because a lazy-loaded step can take longer than a few timer ticks.
+ */
 const settle = async () => {
   for (let i = 0; i < 3; i++) {
     await new Promise((resolve) => setTimeout(resolve));
+    await TestBed.inject(ApplicationRef).whenStable();
     TestBed.tick();
   }
 };
