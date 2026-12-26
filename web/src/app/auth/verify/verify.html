@@ -1,0 +1,167 @@
+<div class="screen">
+  <div class="hero">
+    @switch (state()) {
+      @case ('checking') {
+        <svg
+          class="hero__art"
+          aria-hidden="true"
+          viewBox="0 0 390 360"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+        >
+          <circle class="cookie" cx="250" cy="170" r="82" />
+          <circle class="chip" cx="222" cy="132" r="7" />
+          <circle class="chip" cx="284" cy="146" r="6" />
+          <circle class="chip" cx="276" cy="212" r="5.5" />
+          <circle class="chip" cx="214" cy="196" r="5" />
+          <circle class="chip" cx="248" cy="176" r="6" />
+          <g class="spin">
+            @for (dot of ring; track $index) {
+              <circle
+                class="chip"
+                [attr.cx]="dot.cx"
+                [attr.cy]="dot.cy"
+                [attr.r]="dot.r"
+                [attr.opacity]="dot.opacity"
+              />
+            }
+          </g>
+        </svg>
+      }
+      @case ('success') {
+        <svg
+          class="hero__art"
+          aria-hidden="true"
+          viewBox="0 0 390 360"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+        >
+          <path
+            class="trail"
+            d="M-20 250 C 50 190, 110 300, 175 220"
+            stroke-width="3"
+            stroke-dasharray="2 13"
+            stroke-linecap="round"
+          />
+          <circle class="cookie" cx="250" cy="170" r="82" />
+          <circle class="chip" cx="214" cy="128" r="7" />
+          <circle class="chip" cx="296" cy="140" r="6" />
+          <circle class="chip" cx="292" cy="218" r="5.5" />
+          <circle class="chip" cx="206" cy="212" r="5" />
+          <path
+            class="check"
+            d="M214 172 l24 24 l46 -50"
+            stroke-width="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle class="cookie crumb" cx="70" cy="80" r="7" />
+          <circle class="cookie crumb" cx="108" cy="58" r="4" />
+        </svg>
+      }
+      @case ('invalid') {
+        <svg
+          class="hero__art"
+          aria-hidden="true"
+          viewBox="0 0 390 360"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+        >
+          <path
+            class="trail"
+            d="M-20 250 C 50 190, 110 300, 175 220"
+            stroke-width="3"
+            stroke-dasharray="2 13"
+            stroke-linecap="round"
+          />
+          <circle class="cookie" cx="250" cy="170" r="82" />
+          <circle class="bite" cx="294" cy="86" r="24" />
+          <circle class="bite" cx="322" cy="112" r="27" />
+          <circle class="bite" cx="338" cy="146" r="19" />
+          <circle class="chip" cx="218" cy="134" r="7" />
+          <circle class="chip" cx="262" cy="142" r="5.5" />
+          <circle class="chip" cx="290" cy="212" r="6" />
+          <circle class="chip" cx="212" cy="204" r="5" />
+          <circle class="chip" cx="250" cy="186" r="6" />
+          <circle class="cookie crumb" cx="318" cy="96" r="6" />
+          <circle class="cookie crumb" cx="342" cy="122" r="4.5" />
+          <circle class="cookie crumb" cx="336" cy="78" r="3.5" />
+          <circle class="cookie crumb" cx="70" cy="80" r="7" />
+          <circle class="cookie crumb" cx="108" cy="58" r="4" />
+        </svg>
+      }
+      @case ('error') {
+        <svg
+          class="hero__art"
+          aria-hidden="true"
+          viewBox="0 0 390 360"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+        >
+          <path
+            class="trail"
+            d="M-20 250 C 30 195, 80 300, 136 240"
+            stroke-width="3"
+            stroke-dasharray="2 13"
+            stroke-linecap="round"
+          />
+          <g transform="translate(-13 5) rotate(-8 250 170)">
+            <path
+              class="cookie"
+              d="M250 88 A82 82 0 0 0 250 252 L238 226 L258 198 L236 170 L256 140 L240 114 Z"
+            />
+            <circle class="chip" cx="210" cy="134" r="7" />
+            <circle class="chip" cx="204" cy="208" r="5" />
+            <circle class="chip" cx="222" cy="172" r="5" />
+          </g>
+          <g transform="translate(13 -2) rotate(9 250 170)">
+            <path
+              class="cookie"
+              d="M250 88 A82 82 0 0 1 250 252 L238 226 L258 198 L236 170 L256 140 L240 114 Z"
+            />
+            <circle class="chip" cx="292" cy="138" r="6" />
+            <circle class="chip" cx="288" cy="214" r="5.5" />
+            <circle class="chip" cx="278" cy="176" r="5" />
+          </g>
+          <circle class="cookie crumb" cx="246" cy="276" r="5" />
+          <circle class="cookie crumb" cx="264" cy="290" r="3.5" />
+          <circle class="cookie crumb" cx="70" cy="80" r="7" />
+          <circle class="cookie crumb" cx="108" cy="58" r="4" />
+        </svg>
+      }
+    }
+  </div>
+
+  @switch (state()) {
+    @case ('checking') {
+      <div class="intro" role="status">
+        <h1 class="title">Checking your link…</h1>
+        <p class="sub">Hang tight, this only takes a second.</p>
+      </div>
+    }
+    @case ('success') {
+      <div class="intro">
+        <h1 class="title" appFocusOnShow>Your email is verified</h1>
+        <p class="sub">Thanks for confirming it. Now, what are we making?</p>
+      </div>
+      <div class="actions">
+        <a class="ct-btn ct-btn--block" [routerLink]="home">Take me home</a>
+      </div>
+    }
+    @case ('invalid') {
+      <div class="intro">
+        <h1 class="title" appFocusOnShow>This link is invalid or expired</h1>
+        <p class="sub">
+          You can send yourself a new one from
+          <a class="link" routerLink="/profile">your profile</a>.
+        </p>
+      </div>
+    }
+    @case ('error') {
+      <div class="intro">
+        <h1 class="title" appFocusOnShow>Something went wrong</h1>
+        <p class="sub">We couldn’t verify your email just now. Please try again later.</p>
+      </div>
+    }
+  }
+</div>

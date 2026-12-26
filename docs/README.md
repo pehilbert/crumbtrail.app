@@ -4,11 +4,16 @@ Reference material for building the Crumbtrail frontend.
 
 **Start with [frontend.md](frontend.md)**, which covers the stack, the auth design, rendering, mobile plans and styles, with the reasons behind each.
 
+Feature docs:
+
+- [password-reset.md](password-reset.md): the "Forgot password?" flow (Phase 1), its mockups and how it uses the API.
+- [email-verification.md](email-verification.md): the `/verify` page, and the "Verify email" button and "email verified" tag on the profile (Phase 1).
+
 ## API (`api/`)
 
 A copy of the design docs from [crumbtrail.api](https://github.com/pehilbert/crumbtrail.api). The API repo is the source of truth; these copies are here so they can be read offline and next to the code.
 
-- **Copied from:** branch `feature/auth-refresh`, commit `b73fe90` (2026-11-15).
+- **Copied from:** branch `dev`, commit `9139f7d` (2026-12-19), plus the uncommitted email verification docs from the API's `feat/email-verification` branch (2026-12-24): `endpoints/email_verification.txt`, `endpoints/users.txt`, `model/user.txt`, `services/mail.txt` and `openapi.json`. Copy them again once that branch is merged, and note its commit here.
 - **Don't edit these files here.** Change the docs in the API repo, then copy them over again.
 
 | File | What it covers |
@@ -16,6 +21,7 @@ A copy of the design docs from [crumbtrail.api](https://github.com/pehilbert/cru
 | [api/high_level_design.md](api/high_level_design.md) | Feature phases. Phase 0 (MVP) is the current one. |
 | [api/endpoints/](api/endpoints/) | The endpoint contracts in prose, including behavior the spec can't express. |
 | [api/model/](api/model/) | The data models. |
+| [api/services/](api/services/) | The API's internal services (for example how email is sent). Background only; the app doesn't call these. |
 | [api/openapi.json](api/openapi.json) | The OpenAPI 3 spec, generated from the API's code. |
 
 **The prose is the contract.** At this commit, `openapi.json` includes refresh, logout and the refresh cookie, but the prose in [api/endpoints/](api/endpoints/) still wins where they differ.

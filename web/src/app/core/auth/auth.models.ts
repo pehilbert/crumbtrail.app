@@ -20,3 +20,28 @@ export interface RegisterRequest {
   pronouns: string | null;
   email: string;
 }
+
+export interface RequestCodeRequest {
+  email: string;
+}
+
+export interface PresentCodeRequest {
+  email: string;
+  /** Exactly 6 digits. */
+  code: string;
+}
+
+export interface PresentCodeResponse {
+  id: string;
+  /** Only good for `reset-password`. It is not an access token. */
+  resetToken: string;
+}
+
+export interface ResetPasswordRequest {
+  password: string;
+}
+
+/** POST /auth/request-email-verification */
+export interface RequestEmailVerificationRequest {
+  email: string;
+}

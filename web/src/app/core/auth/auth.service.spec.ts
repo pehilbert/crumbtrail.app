@@ -14,6 +14,7 @@ const ME = {
   pronouns: 'they/them',
   joinDate: '2026-11-14T12:00:00.000Z',
   email: 'sam@example.com',
+  emailVerified: false,
 };
 
 /** Lets pending promise callbacks run, so the next request has been sent. */

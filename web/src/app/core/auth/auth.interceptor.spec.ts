@@ -15,6 +15,7 @@ const ME = {
   pronouns: null,
   joinDate: '2026-11-14T12:00:00.000Z',
   email: 'sam@example.com',
+  emailVerified: false,
 };
 const UNAUTHORIZED = { status: 401, statusText: 'Unauthorized' };
 

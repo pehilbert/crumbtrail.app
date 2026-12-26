@@ -57,9 +57,43 @@
   font-size: 14px;
 }
 
+.verified {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--tile-sage);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px 3px 7px;
+  font-size: 14px;
+}
+
 .actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   padding: var(--space-4) var(--space-4) 0;
+}
+
+.verify__alert {
+  margin: var(--space-3) var(--space-4) 0;
+}
+
+/* A live region has to be in the page before its text changes, so it is always rendered. */
+.verify__status {
+  padding: 0 var(--space-5);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--cocoa-muted);
+}
+
+.verify__status:not(:empty) {
+  padding-top: var(--space-3);
+}
+
+.verify__status strong {
+  color: var(--cocoa);
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .stats {
