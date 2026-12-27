@@ -17,6 +17,9 @@ import { RecipesService } from '../../recipes/recipes.service';
   styleUrl: './journal-picker.css',
 })
 export class JournalPicker {
+  /** Stand-ins shown while the recipes load. */
+  protected readonly placeholders = [1, 2, 3, 4, 5, 6];
+
   /** `undefined` while loading, `null` if the recipes couldn't be loaded. */
   protected readonly recipes = toSignal(
     inject(RecipesService)

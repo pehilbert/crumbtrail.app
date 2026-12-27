@@ -82,7 +82,19 @@
 
     <h2 class="section-title">Recently saved</h2>
     @if (recipes() === undefined) {
-      <p class="empty">Loading your recipes…</p>
+      <div role="status" aria-busy="true">
+        <span class="ct-sr-only">Loading your recipes</span>
+        <ul class="recent" aria-hidden="true">
+          @for (n of placeholders; track n) {
+            <li class="recent__item">
+              <div class="ct-recipe-card recent__card">
+                <div class="ct-recipe-card__tile recent__tile ct-skeleton"></div>
+                <div class="ct-skeleton ct-skeleton--line" style="--w: 70%"></div>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
     } @else if (recipes() === null) {
       <p class="empty">Your recipes didn’t load. Try again in a bit.</p>
     } @else {
