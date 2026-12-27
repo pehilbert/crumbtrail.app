@@ -1,7 +1,15 @@
 @switch (loadState()) {
   @case ('loading') {
     <div class="screen">
-      <p class="message">Getting the recipe…</p>
+      <div role="status" aria-busy="true">
+        <span class="ct-sr-only">Getting the recipe</span>
+        <div class="loading" aria-hidden="true">
+          <div class="ct-skeleton ct-skeleton--line" style="--w: 60%; height: 32px"></div>
+          <div class="ct-skeleton ct-skeleton--pill"></div>
+          <div class="ct-skeleton ct-skeleton--pill"></div>
+          <div class="ct-skeleton ct-skeleton--pill" style="height: 120px"></div>
+        </div>
+      </div>
     </div>
   }
   @case ('missing') {

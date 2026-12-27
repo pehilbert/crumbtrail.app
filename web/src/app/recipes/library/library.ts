@@ -17,6 +17,9 @@ const TAG_FILTERS = 6;
   styleUrl: './library.css',
 })
 export class Library {
+  /** Stand-ins shown while the recipes load. */
+  protected readonly placeholders = [1, 2, 3, 4, 5, 6];
+
   private readonly auth = inject(AuthService);
 
   /** `undefined` while loading, `null` if the recipes couldn't be loaded. */

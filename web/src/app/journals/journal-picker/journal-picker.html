@@ -5,7 +5,19 @@
   </header>
 
   @if (recipes() === undefined) {
-    <p class="message">Loading your recipes…</p>
+    <div role="status" aria-busy="true">
+      <span class="ct-sr-only">Loading your recipes</span>
+      <ul class="list" aria-hidden="true">
+        @for (n of placeholders; track n) {
+          <li class="row">
+            <span class="row__tile ct-skeleton"></span>
+            <span class="row__text">
+              <span class="ct-skeleton ct-skeleton--line" style="--w: 60%"></span>
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
   } @else if (recipes() === null) {
     <p class="message" role="alert">Your recipes didn’t load. Try again in a bit.</p>
   } @else if (recipes()!.length === 0) {

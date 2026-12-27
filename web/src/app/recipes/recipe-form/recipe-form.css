@@ -472,3 +472,10 @@ fieldset {
     padding-bottom: 80px;
   }
 }
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5) 0;
+}
