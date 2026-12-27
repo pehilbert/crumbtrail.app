@@ -30,6 +30,9 @@ const RESEND_SECONDS = 30;
   styleUrl: './profile.css',
 })
 export class Profile {
+  /** Stand-ins shown while the recipes load. */
+  protected readonly placeholders = [1, 2, 3, 4, 5, 6];
+
   private readonly auth = inject(AuthService);
   private readonly users = inject(UsersService);
   private readonly router = inject(Router);

@@ -1,0 +1,73 @@
+/* Loading placeholders and page transitions. Ours, not generated from the design system. */
+
+/* Skeleton: a soft block that stands in for content while it loads. Size it with the class of
+   the thing it replaces, so the page doesn't jump when the real content arrives. */
+.ct-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream-200);
+  border-radius: var(--radius-sm);
+  color: transparent;
+}
+
+.ct-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--paper), transparent);
+  opacity: 0.6;
+  transform: translateX(-100%);
+  animation: ct-shimmer 1.4s ease-in-out infinite;
+}
+
+.ct-skeleton--line {
+  width: var(--w, 100%);
+  height: 1em;
+  border-radius: var(--radius-pill);
+}
+
+.ct-skeleton--pill {
+  height: var(--tap-target);
+  border-radius: var(--radius-pill);
+}
+
+@keyframes ct-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Content fades in when it replaces a skeleton. */
+.ct-fade-in {
+  animation: ct-fade-in 220ms ease-out both;
+}
+
+@keyframes ct-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Moving between pages cross-fades (the router's view transitions). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-skeleton::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .ct-fade-in {
+    animation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

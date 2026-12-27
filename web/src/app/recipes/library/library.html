@@ -36,7 +36,21 @@
   </header>
 
   @if (recipes() === undefined) {
-    <p class="message">Loading your recipes…</p>
+    <div role="status" aria-busy="true">
+      <span class="ct-sr-only">Loading your recipes</span>
+      <ul class="grid" aria-hidden="true">
+        @for (n of placeholders; track n) {
+          <li>
+            <div class="ct-recipe-card card">
+              <div class="ct-recipe-card__tile card__tile ct-skeleton"></div>
+              <div class="card__text">
+                <div class="ct-skeleton ct-skeleton--line" style="--w: 70%"></div>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
   } @else if (recipes() === null) {
     <p class="message" role="alert">Your recipes didn’t load. Try again in a bit.</p>
   } @else if (recipes()!.length === 0) {
