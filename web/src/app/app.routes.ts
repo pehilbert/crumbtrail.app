@@ -97,6 +97,12 @@ export const routes: Routes = [
         title: 'Recipe · crumbtrail',
         loadComponent: () => import('./recipes/recipe-view/recipe-view').then((m) => m.RecipeView),
       },
+      {
+        path: 'users/:id',
+        title: 'Profile · crumbtrail',
+        loadComponent: () =>
+          import('./profile/public-profile/public-profile').then((m) => m.PublicProfilePage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

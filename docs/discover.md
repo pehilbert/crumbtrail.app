@@ -1,6 +1,6 @@
-# Discover (recipe search)
+# Discover
 
-A new `/discover` page for searching other people's recipes, with results as you type. Phase 1.
+The `/discover` page searches other people's recipes, or people, with results as you type. Phase 1. Most of this doc is about recipes; [people search](#people-search) was added later and has its own section.
 
 - **API contract:** [api/endpoints/recipes.txt](api/endpoints/recipes.txt), under `POST /api/v1/recipes/search`. The prose there is the contract; this doc covers how the app uses it.
 - **Mockups:** the "Butter & Crumb · Discover" rows on [Crumbtrail — Aesthetic Proof of Concepts](https://claude.ai/artifact/KYmJ9fXsZsbyqEZCo9PCxh). Read each screen with the Artifact tool before building it. They work in Play: type, filter and press "Show more".
@@ -14,7 +14,7 @@ A new `/discover` page for searching other people's recipes, with results as you
 
 The mockups use hex colors inline; build with the design system's tokens as usual. Their recipes are sample data, and they load 5 or 8 results at a time only to keep the frames short.
 
-**Don't build the screens titled "Later".** See [Later](#later).
+**Don't build the screens titled "Later",** except the two for [people search](#people-search). See [Later](#later).
 
 ## Scope
 
@@ -133,6 +133,40 @@ The recipe page's back link always says "My recipes" today, and "My recipes" is 
 - **Highlighted tab:** a recipe opened with `from` highlights Discover instead of "My recipes" (`recipesCurrent()` in `shell.ts`), with `aria-current="true"`, as "My recipes" does inside a recipe.
 - On "We couldn't find that recipe.", the button uses the same rule.
 
+## People search
+
+A Recipes / People switch by the search box. People finds others by name or username, and each result opens their [public profile](public-profile.md).
+
+- **Mockups:** `project/Discover-People.dc.html` and `project/Desktop-Discover-People.dc.html` (their titles may still say "Later"). They only draw the results. The rest of this section covers what they leave out.
+- **API contract:** `POST /api/v1/users/search` in [api/endpoints/users.txt](api/endpoints/users.txt). Same body, paging, errors and rate limit as recipe search. The signed-in user is left out of the results. Call it from `UsersService`, with `pageSize: 20`.
+
+### The switch
+
+- Two buttons with `aria-pressed`, in a group labelled "What to search". On screen in every state, recipes included: under the box on mobile, beside it on desktop.
+- Each kind keeps its own search. Switching to one for the first time shows an empty box; switching back brings back its text (and the recipe filters) and searches again right away, without the 250 ms wait. The clear button only clears the kind that's showing.
+- Switching cancels any request still running, and never shows one kind's results under the other.
+- Only the kind that's showing is in the URL, so opening a result and coming back restores that one. The other starts empty again.
+- The `<input>` stays the same element. Its label becomes "Search people" and its placeholder "Name or @username".
+- **URL:** `/discover?q=mina&in=people`. `in=people` stays when the box is empty, and is left out for recipes. Any other value means recipes. It's updated with `Location.replaceState`, like `q`.
+- The clear button empties the box but stays on People.
+
+### States
+
+Everything under [Searching](#searching) applies. A leading "@" doesn't count toward the 2 letters, so "@m" is still too short.
+
+| State | When | What shows |
+|---|---|---|
+| Start | fewer than 2 letters | The short header, as in the mockup, and "Search by name or @username to find someone's recipes." |
+| Loading | first search, nothing on screen yet | Skeleton cards |
+| Results | at least one match | "3 people" ("1 person"), using `totalRecords`, then the cards and "Show more" |
+| No matches | `totalRecords` is 0 | "No crumbs lead there yet." and "Nobody matches “mina”. Check the spelling, or try their @username." No "Add the recipe" |
+| Error | the search failed | As for recipes |
+
+- **A card** has the full name, `@username`, and a line with the pronouns (when set) and recipe count: "she/her · 14 recipes". On the right are up to 3 overlapping tiles for `recentRecipes`, with `tileClass(id)` and the first letter of the title. They're decorative, so `aria-hidden`. With no recipes there are no tiles.
+- The whole card links to `/users/:id` with `[state]="{ from: 'Discover' }"`.
+- There are no filters. While there's more to load, the line under the heading says "Showing the first 20".
+- "Show more" works as it does for recipes. Share the code.
+
 ## Later
 
 Mocked up on the canvas with "Later" in their titles. Don't build these or leave stubs for them.
@@ -140,8 +174,6 @@ Mocked up on the canvas with "Later" in their titles. Don't build these or leave
 | Feature | Mockups | Waiting on |
 |---|---|---|
 | Ingredient search, with a "uses white miso" label on the card | `Discover-Ingredients`, `Desktop-Discover-Ingredients` | ingredients in the API's search index |
-| User search, with a Recipes / People switch by the search box | `Discover-People`, `Desktop-Discover-People` | a user search endpoint |
-| Public profiles, linked from user search and from the author's name on recipes | `Public-Profile`, `Public-Profile-Empty`, `Desktop-Public-Profile` | user search, and an endpoint for one user's recipes. See [public-profile.md](public-profile.md) |
 | Suggestions before searching: tags and the newest recipes | `Discover-Suggestions`, `Desktop-Discover-Suggestions` | API support for suggestions |
 
 Until ingredients are indexed, the page's text must only promise dishes and tags. The input's placeholder is "Dish or tag".
@@ -169,4 +201,9 @@ Unit tests (Vitest) for:
 - Coming back: a search updates the URL without a router navigation; opening `/discover?q=miso` searches straight away.
 - The recipe page: the back control and the highlighted tab, with `from` and without it.
 - The shell: Discover is current on `/discover`, in both the tab bar and the top bar.
-- Guests: `/discover` and `/recipes/:id` open signed out, and every other page in the shell asks for a login.
+- People search:
+  - switching starts with an empty box and cancels the other search; switching back restores the text and filters and searches at once
+  - opening `/discover?q=mina&in=people` searches people straight away, and the URL keeps `in=people`
+  - "@m" doesn't search and "@mi" does
+  - each state, the card's line with and without pronouns, and "Show more"
+- Guests: `/discover`, `/recipes/:id` and `/users/:id` open signed out, and every other page in the shell asks for a login.

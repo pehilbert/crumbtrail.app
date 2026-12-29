@@ -1,6 +1,6 @@
-<div class="screen" [class.screen--start]="view() === 'start'">
+<div class="screen" [class.screen--start]="tall()">
   <header class="head">
-    @if (view() === 'start') {
+    @if (tall()) {
       <div class="intro">
         <svg
           class="art art--mobile"
@@ -69,11 +69,13 @@
           <circle cx="11" cy="11" r="7" />
           <path d="M20 20l-3.5-3.5" />
         </svg>
-        <span class="ct-sr-only">Search recipes</span>
+        <span class="ct-sr-only">{{
+          kind() === 'people' ? 'Search people' : 'Search recipes'
+        }}</span>
         <input
           #searchBox
           type="search"
-          placeholder="Dish or tag"
+          [placeholder]="kind() === 'people' ? 'Name or @username' : 'Dish or tag'"
           autocomplete="off"
           maxlength="100"
           [value]="query()"
@@ -97,30 +99,63 @@
         </button>
       }
     </div>
+
+    <div class="switch" role="group" aria-label="What to search">
+      <button
+        type="button"
+        class="switch__option"
+        [attr.aria-pressed]="kind() === 'recipes'"
+        (click)="switchTo('recipes')"
+      >
+        Recipes
+      </button>
+      <button
+        type="button"
+        class="switch__option"
+        [attr.aria-pressed]="kind() === 'people'"
+        (click)="switchTo('people')"
+      >
+        People
+      </button>
+    </div>
   </header>
 
   <p class="ct-sr-only" aria-live="polite">{{ announcement() }}</p>
 
   @switch (view()) {
     @case ('start') {
-      <div class="note">
-        <h2 class="note__title">Start typing to see recipes.</h2>
-        <p class="note__text">Search for a dish or a tag, like “noodles” or “weeknight”.</p>
-      </div>
+      @if (kind() === 'people') {
+        <p class="hint">Search by name or &#64;username to find someone’s recipes.</p>
+      } @else {
+        <div class="note">
+          <h2 class="note__title">Start typing to see recipes.</h2>
+          <p class="note__text">Search for a dish or a tag, like “noodles” or “weeknight”.</p>
+        </div>
+      }
     }
     @case ('loading') {
       <div role="status" aria-busy="true">
-        <span class="ct-sr-only">Searching recipes</span>
-        <ul class="list" aria-hidden="true">
+        <span class="ct-sr-only">{{
+          kind() === 'people' ? 'Searching people' : 'Searching recipes'
+        }}</span>
+        <ul class="list" [class.list--people]="kind() === 'people'" aria-hidden="true">
           @for (n of placeholders; track n) {
             <li>
-              <div class="result">
-                <div class="result__tile ct-skeleton"></div>
-                <div class="result__text result__text--loading">
-                  <div class="ct-skeleton ct-skeleton--line" style="--w: 70%"></div>
-                  <div class="ct-skeleton ct-skeleton--line" style="--w: 40%"></div>
+              @if (kind() === 'people') {
+                <div class="person-loading">
+                  <div class="ct-skeleton ct-skeleton--line" style="--w: 45%"></div>
+                  <div class="ct-skeleton ct-skeleton--line" style="--w: 35%"></div>
+                  <div class="ct-skeleton ct-skeleton--line" style="--w: 55%"></div>
                 </div>
-              </div>
+              } @else {
+                <div class="result">
+                  <div class="result__tile ct-skeleton"></div>
+                  <div class="result__text result__text--loading">
+                    <div class="ct-skeleton ct-skeleton--line" style="--w: 70%"></div>
+                    <div class="ct-skeleton ct-skeleton--line" style="--w: 40%"></div>
+                  </div>
+                </div>
+              }
             </li>
           }
         </ul>
@@ -129,58 +164,76 @@
     @case ('empty') {
       <div class="note">
         <h2 class="note__title">No crumbs lead there yet.</h2>
-        <p class="note__text">
-          Nothing matches “{{ foundTerm() }}”. Check the spelling, or try just one word.
-        </p>
-        <h3 class="note__more">Know how to make it?</h3>
-        <a class="ct-btn ct-btn--outline ct-btn--sm" routerLink="/recipes/new">
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-          Add the recipe
-        </a>
+        @if (kind() === 'people') {
+          <p class="note__text">
+            Nobody matches “{{ foundTerm() }}”. Check the spelling, or try their &#64;username.
+          </p>
+        } @else {
+          <p class="note__text">
+            Nothing matches “{{ foundTerm() }}”. Check the spelling, or try just one word.
+          </p>
+          <h3 class="note__more">Know how to make it?</h3>
+          <a class="ct-btn ct-btn--outline ct-btn--sm" routerLink="/recipes/new">
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add the recipe
+          </a>
+        }
       </div>
     }
     @case ('error') {
       <p class="ct-alert alert" role="alert">{{ error() }}</p>
     }
     @case ('results') {
-      <div class="filters" role="group" aria-label="Filter results">
-        @for (time of timeFilters; track time.max) {
-          <button
-            type="button"
-            class="ct-filter"
-            [attr.aria-pressed]="filters().maxMinutes === time.max"
-            (click)="toggleTime(time.max)"
-          >
-            {{ time.label }}
-          </button>
-        }
-        @for (tag of tags(); track tag) {
-          <button
-            type="button"
-            class="ct-filter"
-            [attr.aria-pressed]="filters().tag === tag"
-            (click)="toggleTag(tag)"
-          >
-            <span aria-hidden="true">#</span>{{ tag }}
-          </button>
-        }
-      </div>
+      @if (kind() === 'recipes') {
+        <div class="filters" role="group" aria-label="Filter results">
+          @for (time of timeFilters; track time.max) {
+            <button
+              type="button"
+              class="ct-filter"
+              [attr.aria-pressed]="filters().maxMinutes === time.max"
+              (click)="toggleTime(time.max)"
+            >
+              {{ time.label }}
+            </button>
+          }
+          @for (tag of tags(); track tag) {
+            <button
+              type="button"
+              class="ct-filter"
+              [attr.aria-pressed]="filters().tag === tag"
+              (click)="toggleTag(tag)"
+            >
+              <span aria-hidden="true">#</span>{{ tag }}
+            </button>
+          }
+        </div>
+      }
 
-      <h2 class="results__title" tabindex="-1">{{ heading() }}</h2>
+      <h2
+        class="results__title"
+        [class.results__title--people]="kind() === 'people'"
+        data-list-title
+        tabindex="-1"
+      >
+        {{ heading() }}
+      </h2>
       <p class="results__line" aria-live="polite">{{ line() }}</p>
 
-      <ul class="list">
+      <ul class="list" [class.list--people]="kind() === 'people'">
+        @for (person of people(); track person.id) {
+          <li><app-person-card [person]="person" /></li>
+        }
         @for (recipe of shown(); track recipe.id) {
           <li>
             <a
@@ -226,19 +279,7 @@
       </ul>
 
       @if (hasMore()) {
-        <div class="more">
-          @if (moreError(); as message) {
-            <p class="ct-alert" role="alert">{{ message }}</p>
-          }
-          <button
-            type="button"
-            class="ct-btn ct-btn--outline more__button"
-            [disabled]="loadingMore() || pending()"
-            (click)="showMore()"
-          >
-            {{ loadingMore() ? 'Loading…' : 'Show more' }}
-          </button>
-        </div>
+        <ct-show-more [disabled]="pending()" />
       }
     }
   }

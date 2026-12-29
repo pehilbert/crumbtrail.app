@@ -57,16 +57,6 @@
   font-size: 14px;
 }
 
-.verified {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  background: var(--tile-sage);
-  border-radius: var(--radius-pill);
-  padding: 3px 10px 3px 7px;
-  font-size: 14px;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;

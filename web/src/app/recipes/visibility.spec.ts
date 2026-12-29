@@ -169,4 +169,23 @@ describe('recipe visibility and the way back', () => {
     button.click();
     expect(back).toHaveBeenCalled();
   });
+
+  it('names the profile it was opened from', async () => {
+    vi.spyOn(TestBed.inject(Location), 'getState').mockReturnValue({ from: '@minaeats' });
+    await open('/recipes/r1', recipe('Public'));
+    expect(page().querySelector('button.back')!.textContent!.trim()).toBe('@minaeats');
+  });
+
+  it('links the author to their public profile, or your own to your account', async () => {
+    const author = () => page().querySelector('a.byline__author')!;
+    await open('/recipes/r1', recipe('Public'));
+    expect(author().textContent).toBe('@samcooks');
+    expect(author().getAttribute('href')).toBe('/profile');
+    await open('/recipes', []);
+    await open('/recipes/r1', {
+      ...recipe('Public'),
+      author: { id: 'u2', username: 'minaeats' },
+    });
+    expect(author().getAttribute('href')).toBe('/users/u2');
+  });
 });

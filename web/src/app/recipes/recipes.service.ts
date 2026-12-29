@@ -1,21 +1,18 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { API_BASE } from '../core/api';
+import { API_BASE, PAGE_SIZE } from '../core/api';
 import {
   Recipe,
   RecipeDto,
   RecipeInput,
-  RecipeSearchPage,
+  RecipePage,
   RecipeSummary,
   RecipeSummaryDto,
   RecipeUpdate,
   toRecipe,
   toRecipeSummary,
 } from './recipe';
-
-/** How many search results come in one page. */
-export const SEARCH_PAGE_SIZE = 20;
 
 @Injectable({ providedIn: 'root' })
 export class RecipesService {
@@ -34,11 +31,18 @@ export class RecipesService {
   }
 
   /** Other people's public recipes that match, best match first. */
-  search(searchTerm: string, page: number): Observable<RecipeSearchPage> {
-    return this.http.post<RecipeSearchPage>(`${API_BASE}/recipes/search`, {
+  search(searchTerm: string, page: number): Observable<RecipePage> {
+    return this.http.post<RecipePage>(`${API_BASE}/recipes/search`, {
       searchTerm,
       page,
-      pageSize: SEARCH_PAGE_SIZE,
+      pageSize: PAGE_SIZE,
+    });
+  }
+
+  /** The recipes someone has shared, newest first. Never private ones, even for their author. */
+  listByUser(userId: string, page: number): Observable<RecipePage> {
+    return this.http.get<RecipePage>(`${API_BASE}/users/${encodeURIComponent(userId)}/recipes`, {
+      params: { page, pageSize: PAGE_SIZE },
     });
   }
 

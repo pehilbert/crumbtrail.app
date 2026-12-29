@@ -9,14 +9,14 @@ Feature docs:
 - [password-reset.md](password-reset.md): the "Forgot password?" flow (Phase 1), its mockups and how it uses the API.
 - [email-verification.md](email-verification.md): the `/verify` page, and the "Verify email" button and "email verified" tag on the profile (Phase 1).
 - [recipe-visibility.md](recipe-visibility.md): the public/private control on the recipe form, and the lock icon on private recipes (Phase 1).
-- [discover.md](discover.md): the Discover page, which searches other people's recipes as you type (Phase 1).
-- [public-profile.md](public-profile.md): someone's public page and shared recipes, linked from the author's name on recipes. **Later:** planned with user search, so don't build it yet.
+- [discover.md](discover.md): the Discover page, which searches other people's recipes, or people, as you type (Phase 1).
+- [public-profile.md](public-profile.md): someone's public page and shared recipes, linked from people search and from the author's name on recipes (Phase 1).
 
 ## API (`api/`)
 
 A copy of the design docs from [crumbtrail.api](https://github.com/pehilbert/crumbtrail.api). The API repo is the source of truth; these copies are here so they can be read offline and next to the code.
 
-- **Copied from:** branch `dev`, commit `f5ef90c` (2026-12-28). It includes recipe search, public and private recipes, and email verification.
+- **Copied from:** branch `feature/user-search`, commit `09cc564` (2026-12-29). It includes user search, the list of a user's shared recipes, recipe search, public and private recipes, and email verification.
 - **Don't edit these files here.** Change the docs in the API repo, then copy them over again.
 
 | File | What it covers |

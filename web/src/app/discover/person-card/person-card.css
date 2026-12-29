@@ -1,0 +1,62 @@
+.person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--cocoa);
+  text-decoration: none;
+}
+
+.person__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.person__name {
+  font: 700 19px/1.15 var(--font-display);
+}
+
+.person__username {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.person__line {
+  font-size: 14px;
+  color: var(--cocoa-muted);
+}
+
+/* Their newest recipes, overlapping like a fanned stack. */
+.tiles {
+  display: flex;
+  flex-shrink: 0;
+  padding-left: 14px;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 58px;
+  margin-left: -14px;
+  border: 2px solid var(--paper);
+  border-radius: 16px;
+  font: italic 700 26px var(--font-display);
+}
+
+/* The default tile has no modifier class, so its color comes from here. */
+.tile:not([class*='ct-tile--']) {
+  background: var(--tile-butter);
+}
+
+.tile__letter {
+  opacity: 0.4;
+}

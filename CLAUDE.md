@@ -55,7 +55,7 @@ Update this section as work lands.
 - **Current phase:** Phase 0 (MVP).
 - **Done:**
   - The Angular 22 project is scaffolded in `web/` (CSS, Vitest, no SSR, zoneless). Design and stack decisions are in `docs/frontend.md`.
-  - API docs are copied from crumbtrail.api's `dev` branch at commit `f5ef90c` (includes recipe search and public/private recipes).
+  - API docs are copied from crumbtrail.api's `feature/user-search` branch at commit `09cc564` (includes user search and the list of a user's shared recipes).
   - The dev-server proxy, the styles (`tokens.css`, `base.css`, `components.css` from the design system's `bundle.css`), and the fonts.
   - Auth: `AuthService` with the web `TokenStore`, the refresh interceptor, and the route guards.
   - The app shell (mobile tab bar, desktop top bar). Login lands on the library (`HOME_URL` in `core/auth/auth.guards.ts`).
@@ -68,7 +68,8 @@ Update this section as work lands.
 - Email verification, per [docs/email-verification.md](docs/email-verification.md): the `/verify` page (token read from the URL fragment and removed from the address bar), and the profile's "Verify email" button with a 30-second resend countdown and "email verified" tag. The profile refreshes the cached user when it opens. Not yet tried against a running API. Deploy the frontend no later than the API, and set `EMAIL_VERIFICATION_URL` for each environment.
 - Public and private recipes, per [docs/recipe-visibility.md](docs/recipe-visibility.md): the "Who can see it?" control on the recipe form, and the lock icon on private recipes in the library and on the recipe page.
 - Discover, per [docs/discover.md](docs/discover.md): `/discover` searches other people's public recipes as you type, with "Show more" and in-browser filters. A recipe opened from it has a "Discover" back button. Guests can use Discover and read recipes without logging in; the login page links to it. Not yet tried against a running API. Deploy the API first, and create the search index (`npm run search:sync` in the API repo).
-- **Later, not now:** user search and public profiles, together ([docs/public-profile.md](docs/public-profile.md) has the design so far).
+- People search, per [docs/discover.md](docs/discover.md#people-search): the Recipes / People switch on Discover, with `in=people` in the URL. Deploy the API first, and run `npm run search:sync` in the API repo again for the new index.
+- Public profiles, per [docs/public-profile.md](docs/public-profile.md): `/users/:id`, open to guests, reached from people search and from the author's name on a recipe.
 - **After that:** a Journal feed of all entries, once the API can list them. Ingredient lines can only be removed and re-added, not edited in place.
 - **Waiting on the API:** native-client refresh tokens (crumbtrail.api issue #4). It only matters for the mobile port.
 - **Deferred:** Capacitor and mobile, SSR for shared recipe links (Phase 1), Playwright end-to-end tests, and a decision on a hosted identity provider (start of Phase 1).

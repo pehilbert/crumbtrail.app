@@ -1,3 +1,4 @@
+import { ApiPage } from '../core/api';
 import { JournalEntry, JournalEntryDto, toJournalEntry } from '../journals/journal';
 
 /** One ingredient line on a recipe. */
@@ -50,7 +51,7 @@ export interface RecipeInput {
 /** PATCH /recipes/{id}: omitted fields stay unchanged; arrays replace the whole list. */
 export type RecipeUpdate = Partial<RecipeInput>;
 
-/** One result from POST /recipes/search: only what a card needs, so there are no dates. */
+/** One result from recipe search or someone's shared recipes: only what a card needs, so there are no dates. */
 export interface RecipeCard {
   id: string;
   author: { id: string; username: string };
@@ -60,13 +61,8 @@ export interface RecipeCard {
   timeEstimateMinutes: number | null;
 }
 
-/** One page of POST /recipes/search. */
-export interface RecipeSearchPage {
-  page: number;
-  pageStartRecord: number;
-  pageEndRecord: number;
-  pageRecords: number;
-  totalRecords: number;
+/** One page of POST /recipes/search or GET /users/{id}/recipes. */
+export interface RecipePage extends ApiPage {
   recipes: RecipeCard[];
 }
 

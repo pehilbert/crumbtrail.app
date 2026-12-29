@@ -1,0 +1,21 @@
+<a
+  class="person"
+  [attr.data-id]="person().id"
+  [routerLink]="['/users', person().id]"
+  [state]="{ from: 'Discover' }"
+>
+  <div class="person__text">
+    <div class="person__name">{{ person().firstName }} {{ person().lastName }}</div>
+    <div class="person__username">&#64;{{ person().username }}</div>
+    <div class="person__line">{{ line() }}</div>
+  </div>
+  @if (person().recentRecipes.length) {
+    <div class="tiles" aria-hidden="true">
+      @for (recipe of person().recentRecipes; track recipe.id) {
+        <div class="tile" [class]="tileClass(recipe.id)">
+          <span class="tile__letter">{{ recipe.title.charAt(0) }}</span>
+        </div>
+      }
+    </div>
+  }
+</a>
