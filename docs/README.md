@@ -8,12 +8,15 @@ Feature docs:
 
 - [password-reset.md](password-reset.md): the "Forgot password?" flow (Phase 1), its mockups and how it uses the API.
 - [email-verification.md](email-verification.md): the `/verify` page, and the "Verify email" button and "email verified" tag on the profile (Phase 1).
+- [recipe-visibility.md](recipe-visibility.md): the public/private control on the recipe form, and the lock icon on private recipes (Phase 1).
+- [discover.md](discover.md): the Discover page, which searches other people's recipes as you type (Phase 1).
+- [public-profile.md](public-profile.md): someone's public page and shared recipes, linked from the author's name on recipes. **Later:** planned with user search, so don't build it yet.
 
 ## API (`api/`)
 
 A copy of the design docs from [crumbtrail.api](https://github.com/pehilbert/crumbtrail.api). The API repo is the source of truth; these copies are here so they can be read offline and next to the code.
 
-- **Copied from:** branch `dev`, commit `9139f7d` (2026-12-19), plus the uncommitted email verification docs from the API's `feat/email-verification` branch (2026-12-24): `endpoints/email_verification.txt`, `endpoints/users.txt`, `model/user.txt`, `services/mail.txt` and `openapi.json`. Copy them again once that branch is merged, and note its commit here.
+- **Copied from:** branch `dev`, commit `f5ef90c` (2026-12-28). It includes recipe search, public and private recipes, and email verification.
 - **Don't edit these files here.** Change the docs in the API repo, then copy them over again.
 
 | File | What it covers |
@@ -40,4 +43,4 @@ A copy of the design docs from [crumbtrail.api](https://github.com/pehilbert/cru
 These live as artifacts on claude.ai, not in this repo:
 
 - [Crumbtrail Design System](https://claude.ai/artifact/9yyZYzKubNX9ECiBMi2XQ4): the "Butter & Crumb" tokens, type, components and voice.
-- [Crumbtrail — Aesthetic Proof of Concepts](https://claude.ai/artifact/KYmJ9fXsZsbyqEZCo9PCxh): mockups for every Phase 0 screen on mobile and desktop.
+- [Crumbtrail — Aesthetic Proof of Concepts](https://claude.ai/artifact/KYmJ9fXsZsbyqEZCo9PCxh): mockups for every Phase 0 screen on mobile and desktop, plus the Phase 1 features above. Screens with "Later" in their titles aren't ready to build.

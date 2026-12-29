@@ -1,21 +1,40 @@
 <div class="screen" [style.--accent]="tileColor(id())">
   <div class="top">
-    <a class="back" routerLink="/recipes">
-      <svg
-        aria-hidden="true"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M15 18l-6-6 6-6" />
-      </svg>
-      <span class="back__label">My recipes</span>
-    </a>
+    @if (from) {
+      <button type="button" class="back" (click)="back()">
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        <span class="back__label">{{ from }}</span>
+      </button>
+    } @else {
+      <a class="back" [routerLink]="signedIn() ? '/recipes' : '/discover'">
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        <span class="back__label">{{ signedIn() ? 'My recipes' : 'Discover' }}</span>
+      </a>
+    }
     <span class="aside" aria-hidden="true">crumbtrail</span>
     @if (isAuthor()) {
       <a
@@ -61,7 +80,17 @@
       <div class="message-block">
         <h1 class="message-block__title">We couldn’t find that recipe.</h1>
         <p class="message">It may have been deleted, or the link is off.</p>
-        <a class="ct-btn ct-btn--outline ct-btn--sm" routerLink="/recipes">Back to my recipes</a>
+        @if (from) {
+          <button type="button" class="ct-btn ct-btn--outline ct-btn--sm" (click)="back()">
+            Back to {{ from }}
+          </button>
+        } @else {
+          <a
+            class="ct-btn ct-btn--outline ct-btn--sm"
+            [routerLink]="signedIn() ? '/recipes' : '/discover'"
+            >{{ signedIn() ? 'Back to my recipes' : 'Back to Discover' }}</a
+          >
+        }
       </div>
     }
     @case ('error') {
@@ -117,6 +146,13 @@
           {{ formatDate(recipe.publishedAt) }}
           @if (recipe.editedAt) {
             · edited {{ formatDate(recipe.editedAt) }}
+          }
+          @if (recipe.visibility === 'Private') {
+            ·
+            <span class="byline__lock">
+              <ct-lock-icon />
+              <span class="ct-sr-only">Private</span>
+            </span>
           }
         </p>
         @if (recipe.description) {

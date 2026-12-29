@@ -97,6 +97,17 @@
   gap: 6px;
 }
 
+.card__lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border-radius: var(--radius-pill);
+  background: var(--cream-100);
+}
+
 .card__title {
   overflow-wrap: anywhere;
 }
@@ -205,6 +216,11 @@
   .card__time {
     padding: 5px var(--space-3);
     font-size: 13px;
+  }
+
+  .card__lock {
+    width: 30px;
+    height: 30px;
   }
 
   .card__text {

@@ -24,65 +24,78 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/verify/verify').then((m) => m.Verify),
   },
   {
+    // The shell is open to guests. Only the pages outside the guarded group are.
     path: '',
-    canActivate: [signedInGuard],
-    canActivateChild: [signedInGuard],
     loadComponent: () => import('./shell/shell').then((m) => m.Shell),
     children: [
-      { path: '', pathMatch: 'full', redirectTo: HOME_URL.slice(1) },
       {
-        path: 'profile',
-        title: 'Profile · crumbtrail',
-        loadComponent: () => import('./profile/profile/profile').then((m) => m.Profile),
+        path: '',
+        canActivateChild: [signedInGuard],
+        children: [
+          { path: '', pathMatch: 'full', redirectTo: HOME_URL.slice(1) },
+          {
+            path: 'profile',
+            title: 'Profile · crumbtrail',
+            loadComponent: () => import('./profile/profile/profile').then((m) => m.Profile),
+          },
+          {
+            path: 'profile/edit',
+            title: 'Edit profile · crumbtrail',
+            data: { hideTabBar: true },
+            loadComponent: () =>
+              import('./profile/edit-profile/edit-profile').then((m) => m.EditProfile),
+          },
+          {
+            path: 'recipes',
+            title: 'My recipes · crumbtrail',
+            loadComponent: () => import('./recipes/library/library').then((m) => m.Library),
+          },
+          {
+            path: 'recipes/new',
+            title: 'New recipe · crumbtrail',
+            data: { hideTabBar: true },
+            loadComponent: () =>
+              import('./recipes/recipe-form/recipe-form').then((m) => m.RecipeForm),
+          },
+          {
+            path: 'recipes/:id/edit',
+            title: 'Edit recipe · crumbtrail',
+            data: { hideTabBar: true },
+            loadComponent: () =>
+              import('./recipes/recipe-form/recipe-form').then((m) => m.RecipeForm),
+          },
+          {
+            path: 'recipes/:id/journal/new',
+            title: 'New journal entry · crumbtrail',
+            data: { hideTabBar: true },
+            loadComponent: () =>
+              import('./journals/journal-form/journal-form').then((m) => m.JournalForm),
+          },
+          {
+            path: 'recipes/:id/journal/:entryId/edit',
+            title: 'Edit journal entry · crumbtrail',
+            data: { hideTabBar: true },
+            loadComponent: () =>
+              import('./journals/journal-form/journal-form').then((m) => m.JournalForm),
+          },
+          {
+            path: 'journal',
+            title: 'Journal · crumbtrail',
+            loadComponent: () =>
+              import('./journals/journal-picker/journal-picker').then((m) => m.JournalPicker),
+          },
+        ],
       },
+      // For guests too. These come after the group, so "recipes/new" isn't read as an id.
       {
-        path: 'profile/edit',
-        title: 'Edit profile · crumbtrail',
-        data: { hideTabBar: true },
-        loadComponent: () =>
-          import('./profile/edit-profile/edit-profile').then((m) => m.EditProfile),
-      },
-      {
-        path: 'recipes',
-        title: 'My recipes · crumbtrail',
-        loadComponent: () => import('./recipes/library/library').then((m) => m.Library),
-      },
-      {
-        path: 'recipes/new',
-        title: 'New recipe · crumbtrail',
-        data: { hideTabBar: true },
-        loadComponent: () => import('./recipes/recipe-form/recipe-form').then((m) => m.RecipeForm),
+        path: 'discover',
+        title: 'Discover · crumbtrail',
+        loadComponent: () => import('./discover/discover').then((m) => m.Discover),
       },
       {
         path: 'recipes/:id',
         title: 'Recipe · crumbtrail',
         loadComponent: () => import('./recipes/recipe-view/recipe-view').then((m) => m.RecipeView),
-      },
-      {
-        path: 'recipes/:id/edit',
-        title: 'Edit recipe · crumbtrail',
-        data: { hideTabBar: true },
-        loadComponent: () => import('./recipes/recipe-form/recipe-form').then((m) => m.RecipeForm),
-      },
-      {
-        path: 'recipes/:id/journal/new',
-        title: 'New journal entry · crumbtrail',
-        data: { hideTabBar: true },
-        loadComponent: () =>
-          import('./journals/journal-form/journal-form').then((m) => m.JournalForm),
-      },
-      {
-        path: 'recipes/:id/journal/:entryId/edit',
-        title: 'Edit journal entry · crumbtrail',
-        data: { hideTabBar: true },
-        loadComponent: () =>
-          import('./journals/journal-form/journal-form').then((m) => m.JournalForm),
-      },
-      {
-        path: 'journal',
-        title: 'Journal · crumbtrail',
-        loadComponent: () =>
-          import('./journals/journal-picker/journal-picker').then((m) => m.JournalPicker),
       },
     ],
   },

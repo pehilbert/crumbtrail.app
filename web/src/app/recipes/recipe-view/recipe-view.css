@@ -28,6 +28,9 @@ ol {
   height: var(--tap-target);
   border-radius: var(--radius-pill);
   background: var(--cream-200);
+  border: none;
+  padding: 0;
+  cursor: pointer;
   color: var(--cocoa);
   text-decoration: none;
 }
@@ -155,6 +158,11 @@ ol {
 .byline__author {
   color: var(--cocoa);
   font-weight: 700;
+}
+
+.byline__lock {
+  display: inline-block;
+  vertical-align: -2px;
 }
 
 .description {

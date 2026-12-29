@@ -102,6 +102,12 @@
                     >{{ formatMinutes(recipe.timeEstimateMinutes) }}
                   </div>
                 }
+                @if (recipe.visibility === 'Private') {
+                  <span class="card__lock">
+                    <ct-lock-icon />
+                    <span class="ct-sr-only">Private</span>
+                  </span>
+                }
               </div>
               <div class="card__text">
                 <div class="ct-recipe-card__title card__title">{{ recipe.title }}</div>

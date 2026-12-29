@@ -201,6 +201,57 @@ fieldset {
   color: var(--cocoa-muted);
 }
 
+/* Who can see it: two cards, each a label around a radio button. */
+.visibility {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: var(--space-3) var(--space-4) 0;
+  padding: 0;
+  border: none;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: var(--cocoa);
+  background: var(--butter);
+}
+
+.option__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-1);
+}
+
+.option input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--tomato);
+}
+
+.option__name {
+  font-weight: 800;
+}
+
+.option__text {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--cocoa-muted);
+}
+
 /* Added ingredients */
 .item-list {
   margin: var(--space-3) var(--space-4) 0;
