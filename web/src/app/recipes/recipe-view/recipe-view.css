@@ -155,9 +155,15 @@ ol {
   color: var(--cocoa-muted);
 }
 
+/* A 44px tap target that doesn't make the line taller. */
 .byline__author {
-  color: var(--cocoa);
+  display: inline-block;
+  margin: -11px 0;
+  padding: 11px 0;
+  color: var(--tomato);
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .byline__lock {

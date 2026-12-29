@@ -1,0 +1,342 @@
+.screen {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  /* Room to scroll clear of the floating tab bar. */
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+}
+
+/* A round button over the header on mobile; a text link above it on desktop. */
+.back {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-4);
+  left: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--cream-100);
+  color: var(--cocoa);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* With no header behind it, cream on cream wouldn't show. */
+.back:has(+ .message-block) {
+  background: var(--cream-200);
+}
+
+.back__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* On mobile the butter is a backdrop behind the name, and the two facts sit below it. */
+.hero {
+  position: relative;
+}
+
+.hero__art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 230px;
+  border-radius: 0 0 40px 40px;
+}
+
+.hero__art path {
+  stroke: var(--cocoa);
+  opacity: 0.3;
+}
+
+.hero__art--desktop {
+  display: none;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 230px;
+  padding: 76px var(--space-6) 26px;
+  border-radius: 0 0 40px 40px;
+  background: var(--butter);
+}
+
+.name {
+  position: relative;
+  font: 700 38px/1 var(--font-display);
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.handle {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+.pronouns {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--cream-100);
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: var(--space-6) var(--space-4) 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-4);
+  border-radius: 22px;
+  background: var(--paper);
+}
+
+.stat--note {
+  border-radius: 4px 4px 4px var(--radius-md);
+  background: var(--sticky-butter);
+  transform: rotate(1.2deg);
+}
+
+.stat__value {
+  font: 700 32px/1 var(--font-display);
+}
+
+.stat__label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cocoa-muted);
+}
+
+.section-title {
+  margin: 30px var(--space-5) 0;
+  font: 700 22px/1.2 var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-3);
+  margin: 0;
+  padding: 14px var(--space-4) 0;
+  list-style: none;
+}
+
+.card {
+  height: 100%;
+  border-radius: var(--radius-lg);
+}
+
+.card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.card__title {
+  padding: 0;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  font-size: 14px;
+  color: var(--cocoa-muted);
+}
+
+.message {
+  color: var(--cocoa-muted);
+}
+
+.list-message {
+  margin: var(--space-3) var(--space-5) 0;
+}
+
+.message-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: var(--space-8) var(--space-5) 0;
+}
+
+/* Clear of the back button. */
+.back + .message-block {
+  margin-top: 0;
+  padding-top: 84px;
+}
+
+.message-block__title {
+  font: 700 28px/1.1 var(--font-display);
+  letter-spacing: -0.5px;
+}
+
+@media (min-width: 768px) {
+  .screen {
+    padding: 28px var(--space-8) 80px;
+  }
+
+  .back,
+  .back:has(+ .message-block) {
+    position: static;
+    width: auto;
+    gap: 6px;
+    background: none;
+    color: var(--cocoa-muted);
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .back__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  /* One butter card with everything in it. */
+  .hero {
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    margin-top: var(--space-3);
+    padding: 52px 56px;
+    border-radius: var(--radius-xl);
+    background: var(--butter);
+  }
+
+  .hero__art {
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .hero__art--mobile {
+    display: none;
+  }
+
+  .hero__art--desktop {
+    display: block;
+  }
+
+  .hero__text {
+    gap: var(--space-3);
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .name {
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: -1px;
+  }
+
+  .handle {
+    font-size: 18px;
+  }
+
+  .stats {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: 0;
+  }
+
+  .stat {
+    min-width: 150px;
+  }
+
+  .section-title {
+    margin: var(--space-10) 0 0;
+    font-size: 26px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-6);
+    margin-top: 18px;
+    padding: 0;
+  }
+
+  .card {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-3) 18px;
+    border-radius: 28px;
+    background: var(--paper);
+  }
+
+  .card__tile {
+    height: 170px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .card__mono {
+    right: 6px;
+    top: -18px;
+    font-size: 130px;
+  }
+
+  .card__time {
+    padding: 5px var(--space-3);
+    font-size: 13px;
+  }
+
+  .card__text {
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .card__title {
+    font-size: 20px;
+  }
+
+  .list-message {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .message-block {
+    margin: var(--space-10) 0 0;
+  }
+
+  .back + .message-block {
+    margin-top: var(--space-6);
+    padding-top: 0;
+  }
+
+  .message-block__title--empty {
+    font-size: 40px;
+  }
+}

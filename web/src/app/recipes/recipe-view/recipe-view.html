@@ -142,7 +142,14 @@
         }
         <h1 class="title" id="recipe-title">{{ recipe.title }}</h1>
         <p class="byline">
-          by <span class="byline__author">&#64;{{ recipe.author.username }}</span> · posted
+          by
+          <a
+            class="byline__author"
+            [routerLink]="isAuthor() ? '/profile' : ['/users', recipe.author.id]"
+            [state]="{ from: 'Recipe' }"
+            >&#64;{{ recipe.author.username }}</a
+          >
+          · posted
           {{ formatDate(recipe.publishedAt) }}
           @if (recipe.editedAt) {
             · edited {{ formatDate(recipe.editedAt) }}

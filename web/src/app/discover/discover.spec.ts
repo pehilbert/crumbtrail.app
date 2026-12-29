@@ -3,10 +3,12 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { UserCard } from '../core/users/user';
 import { RecipeCard } from '../recipes/recipe';
 import { Discover } from './discover';
 
 const SEARCH = '/api/v1/recipes/search';
+const PEOPLE = '/api/v1/users/search';
 
 const card = (id: string, extra: Partial<RecipeCard> = {}): RecipeCard => ({
   id,
@@ -27,6 +29,25 @@ const results = (recipes: RecipeCard[], totalRecords = recipes.length, page = 1)
   recipes,
 });
 
+const person = (id: string, extra: Partial<UserCard> = {}): UserCard => ({
+  id,
+  username: `user.${id}`,
+  firstName: 'Mina',
+  lastName: 'Park',
+  pronouns: 'she/her',
+  recipeCount: 14,
+  recentRecipes: [
+    { id: 'r1', title: 'Noodles' },
+    { id: 'r2', title: 'Galette' },
+  ],
+  ...extra,
+});
+
+const peopleResults = (users: UserCard[], totalRecords = users.length, page = 1) => {
+  const { recipes, ...rest } = results([], totalRecords, page);
+  return { ...rest, users };
+};
+
 describe('Discover', () => {
   let http: HttpTestingController;
   let fixture: ComponentFixture<Discover>;
@@ -44,9 +65,10 @@ describe('Discover', () => {
     http.verify();
   });
 
-  function open(q?: string): void {
+  function open(q?: string, searchIn?: string): void {
     fixture = TestBed.createComponent(Discover);
     if (q !== undefined) fixture.componentRef.setInput('q', q);
+    if (searchIn !== undefined) fixture.componentRef.setInput('in', searchIn);
     document.body.appendChild(fixture.nativeElement);
     render();
   }
@@ -265,5 +287,186 @@ describe('Discover', () => {
     render();
     expect(input().value).toBe('miso');
     expect(links().length).toBe(1);
+  });
+
+  describe('people', () => {
+    const people = () => [...page().querySelectorAll<HTMLAnchorElement>('a.person')];
+    const pressed = (label: string) => button(label).getAttribute('aria-pressed');
+    const url = () => TestBed.inject(Location).path();
+
+    /** Opens People with a finished search. */
+    function openPeople(body: ReturnType<typeof peopleResults>, q = 'mina'): void {
+      open(q, 'people');
+      http.expectOne(PEOPLE).flush(body);
+      render();
+    }
+
+    it('starts empty when switching, and drops the recipe search', () => {
+      open();
+      const box = input();
+      search('mina', results([card('a')]));
+      type('mina p');
+      render(250);
+      const recipes = http.expectOne(SEARCH);
+      click('People');
+      expect(recipes.cancelled).toBe(true);
+      expect(links()).toEqual([]);
+      expect(page().querySelector('.filters')).toBeNull();
+      expect(input()).toBe(box);
+      expect(input().value).toBe('');
+      expect(input().placeholder).toBe('Name or @username');
+      expect(input().closest('label')!.textContent).toContain('Search people');
+      expect([pressed('Recipes'), pressed('People')]).toEqual(['false', 'true']);
+      expect(text()).toContain('Search by name or @username');
+      expect(url()).toBe('/discover?in=people');
+      render(1000);
+      http.expectNone(PEOPLE);
+    });
+
+    it('brings back each kind’s own search when switching back', () => {
+      open();
+      search('miso', results([card('a')]));
+      click('1h or less');
+      click('People');
+      type('peter');
+      render(250);
+      http.expectOne(PEOPLE).flush(peopleResults([person('a')]));
+      render();
+
+      click('Recipes');
+      expect(people()).toEqual([]);
+      expect(input().value).toBe('miso');
+      expect(url()).toBe('/discover?q=miso');
+      // Searches again at once, without the wait.
+      const req = http.expectOne(SEARCH);
+      expect(req.request.body.searchTerm).toBe('miso');
+      req.flush(results([card('a')]));
+      render();
+      expect(pressed('1h or less')).toBe('true');
+
+      click('People');
+      expect(input().value).toBe('peter');
+      expect(url()).toBe('/discover?q=peter&in=people');
+      expect(http.expectOne(PEOPLE).request.body.searchTerm).toBe('peter');
+    });
+
+    it('clears only the kind that’s showing', () => {
+      open();
+      search('miso', results([card('a')]));
+      click('People');
+      type('peter');
+      click('Clear search');
+      click('Recipes');
+      expect(input().value).toBe('miso');
+      http.expectOne(SEARCH).flush(results([card('a')]));
+      click('People');
+      expect(input().value).toBe('');
+    });
+
+    it('drops a search still waiting to be sent, and a Show more, when switching', () => {
+      openPeople(peopleResults([person('a')], 22));
+      click('Show more');
+      const more = http.expectOne(PEOPLE);
+      click('Recipes');
+      expect(more.cancelled).toBe(true);
+      type('miso');
+      click('People');
+      http.expectOne(PEOPLE).flush(peopleResults([person('a')], 22));
+      render(1000);
+      http.expectNone(SEARCH);
+      expect(button('Show more').disabled).toBe(false);
+    });
+
+    it('keeps the kind in the URL, and searches straight away when opened with it', () => {
+      openPeople(peopleResults([person('a')]));
+      expect(input().value).toBe('mina');
+      expect(url()).toBe('/discover?q=mina&in=people');
+      click('Clear search');
+      expect(url()).toBe('/discover?in=people');
+      expect(pressed('People')).toBe('true');
+      expect(document.activeElement).toBe(input());
+      click('Recipes');
+      expect(url()).toBe('/discover');
+    });
+
+    it('opens on People with an empty box, and on recipes for any other value', () => {
+      open(undefined, 'people');
+      expect(pressed('People')).toBe('true');
+      expect(url()).toBe('/discover?in=people');
+      expect(text()).toContain('Search by name or @username to find someone’s recipes.');
+      expect(text()).not.toContain('What are you craving?');
+      fixture.destroy();
+      open(undefined, 'pets');
+      expect(pressed('Recipes')).toBe('true');
+      expect(text()).toContain('What are you craving?');
+    });
+
+    it('keeps the kind in the URL when the router navigates to the same page', async () => {
+      openPeople(peopleResults([person('a')]));
+      const router = TestBed.inject(Router);
+      router.resetConfig([{ path: 'discover', children: [] }]);
+      await router.navigateByUrl('/discover');
+      expect(url()).toBe('/discover?q=mina&in=people');
+    });
+
+    it('doesn’t count a leading @ as a letter', () => {
+      open(undefined, 'people');
+      for (const term of ['@m', '@@', '@ @m']) type(term);
+      render(1000);
+      http.expectNone(PEOPLE);
+      type('@mi');
+      render(250);
+      expect(http.expectOne(PEOPLE).request.body.searchTerm).toBe('@mi');
+    });
+
+    it('shows each person with their line and newest recipes', () => {
+      openPeople(
+        peopleResults([
+          person('a'),
+          person('b', { pronouns: null, recipeCount: 1 }),
+          person('c', { recipeCount: 0, recentRecipes: [] }),
+        ]),
+      );
+      expect(page().querySelector('.results__title')!.textContent!.trim()).toBe('3 people');
+      const lines = people().map((a) => a.querySelector('.person__line')!.textContent);
+      expect(lines).toEqual(['she/her · 14 recipes', '1 recipe', 'she/her · 0 recipes']);
+      expect(people()[0].getAttribute('href')).toBe('/users/a');
+      expect(people()[0].querySelector('.person__username')!.textContent).toBe('@user.a');
+      const tiles = people()[0].querySelector('.tiles')!;
+      expect(tiles.getAttribute('aria-hidden')).toBe('true');
+      expect(tiles.textContent).toBe('NG');
+      expect(people()[2].querySelector('.tiles')).toBeNull();
+    });
+
+    it('says nobody matches, without offering to add a recipe', () => {
+      openPeople(peopleResults([]));
+      expect(text()).toContain('No crumbs lead there yet.');
+      expect(text()).toContain(
+        'Nobody matches “mina”. Check the spelling, or try their @username.',
+      );
+      expect(text()).not.toContain('Add the recipe');
+    });
+
+    it('shows an error', () => {
+      open('mina', 'people');
+      http.expectOne(PEOPLE).flush(null, { status: 500, statusText: 'x' });
+      render();
+      expect(page().querySelector('[role="alert"]')!.textContent).toContain('Something went wrong');
+    });
+
+    it('shows more people, skipping repeats', () => {
+      openPeople(peopleResults([person('a'), person('b')], 22));
+      expect(text()).toContain('22 people');
+      expect(text()).toContain('Showing the first 2');
+      button('Show more').focus();
+      click('Show more');
+      const req = http.expectOne(PEOPLE);
+      expect(req.request.body.page).toBe(2);
+      req.flush(peopleResults([person('b'), person('c')], 22, 2));
+      render();
+      expect(people().map((a) => a.getAttribute('data-id'))).toEqual(['a', 'b', 'c']);
+      expect(button('Show more')).toBeUndefined();
+      expect(document.activeElement).toBe(people()[2]);
+    });
   });
 });

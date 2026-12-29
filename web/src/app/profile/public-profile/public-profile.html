@@ -1,0 +1,198 @@
+<div class="screen">
+  @if (from) {
+    <button type="button" class="back" (click)="back()">
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      <span class="back__label">Back</span>
+    </button>
+  } @else {
+    <a class="back" routerLink="/discover">
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      <span class="back__label">Discover</span>
+    </a>
+  }
+
+  @switch (state().status) {
+    @case ('loading') {
+      <div role="status" aria-busy="true">
+        <span class="ct-sr-only">Getting the profile</span>
+        <div aria-hidden="true">
+          <div class="hero">
+            <div class="hero__text hero__text--loading">
+              <div class="ct-skeleton ct-skeleton--line" style="--w: 220px; height: 38px"></div>
+              <div class="ct-skeleton ct-skeleton--line" style="--w: 130px"></div>
+            </div>
+          </div>
+          <ul class="grid">
+            @for (n of placeholders; track n) {
+              <li>
+                <div class="ct-recipe-card card">
+                  <div class="ct-recipe-card__tile card__tile ct-skeleton"></div>
+                  <div class="ct-skeleton ct-skeleton--line" style="--w: 70%"></div>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+    @case ('missing') {
+      <div class="message-block">
+        <h1 class="message-block__title">We couldn’t find that person.</h1>
+        <p class="message">They may have left crumbtrail, or the link is off.</p>
+        <a class="ct-btn ct-btn--outline ct-btn--sm" routerLink="/discover">Go to Discover</a>
+      </div>
+    }
+    @case ('error') {
+      <div class="message-block">
+        <p class="message" role="alert">This profile didn’t load. Try again in a bit.</p>
+      </div>
+    }
+  }
+
+  @if (profile(); as profile) {
+    <header class="hero">
+      <svg
+        class="hero__art hero__art--mobile"
+        aria-hidden="true"
+        viewBox="0 0 390 230"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+      >
+        <path
+          d="M-20 70 C 70 20, 150 130, 240 70 S 370 20, 420 80"
+          stroke-width="3"
+          stroke-dasharray="2 13"
+          stroke-linecap="round"
+        />
+      </svg>
+      <svg
+        class="hero__art hero__art--desktop"
+        aria-hidden="true"
+        viewBox="0 0 1216 220"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+      >
+        <path
+          d="M-20 40 C 160 -10, 320 60, 520 34 S 760 190, 900 120 S 1120 10, 1240 70"
+          stroke-width="3"
+          stroke-dasharray="2 13"
+          stroke-linecap="round"
+        />
+      </svg>
+      <div class="hero__text">
+        <h1 class="name">{{ profile.firstName }} {{ profile.lastName }}</h1>
+        <div class="handle">
+          <span>&#64;{{ profile.username }}</span>
+          @if (profile.pronouns) {
+            <span class="pronouns">{{ profile.pronouns }}</span>
+          }
+          @if (profile.emailVerified) {
+            <ct-verified-tag />
+          }
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__value">{{ recipes()?.total ?? '–' }}</div>
+          <div class="stat__label">
+            {{ recipes()?.total === 1 ? 'recipe shared' : 'recipes shared' }}
+          </div>
+        </div>
+        <div class="stat stat--note">
+          <div class="stat__value">{{ formatJoined(profile.joinDate) }}</div>
+          <div class="stat__label">joined crumbtrail</div>
+        </div>
+      </div>
+    </header>
+
+    @if (recipes()?.total === 0) {
+      <div class="message-block">
+        <h2 class="message-block__title message-block__title--empty">Nothing shared yet.</h2>
+        <p class="message">When {{ profile.firstName }} shares a recipe, it’ll show up here.</p>
+      </div>
+    } @else {
+      <h2 class="section-title" data-list-title tabindex="-1">{{ profile.firstName }}’s recipes</h2>
+      @if (recipes(); as list) {
+        <ul class="grid">
+          @for (recipe of list.items; track recipe.id) {
+            <li>
+              <a
+                class="ct-recipe-card card"
+                [attr.data-id]="recipe.id"
+                [routerLink]="['/recipes', recipe.id]"
+                [state]="{ from: '@' + profile.username }"
+              >
+                <div class="ct-recipe-card__tile card__tile" [class]="tileClass(recipe.id)">
+                  <div class="ct-recipe-card__mono card__mono" aria-hidden="true">
+                    {{ recipe.title.charAt(0) }}
+                  </div>
+                  @if (recipe.timeEstimateMinutes) {
+                    <div class="ct-recipe-card__time card__time">
+                      <span class="ct-sr-only">Takes </span
+                      >{{ formatMinutes(recipe.timeEstimateMinutes) }}
+                    </div>
+                  }
+                </div>
+                <div class="card__text">
+                  <div class="ct-recipe-card__title card__title">{{ recipe.title }}</div>
+                  @if (recipe.tags.length) {
+                    <div class="card__tags">
+                      @for (tag of recipe.tags.slice(0, 2); track tag) {
+                        <span><span aria-hidden="true">#</span>{{ tag }}</span>
+                      }
+                    </div>
+                  }
+                </div>
+              </a>
+            </li>
+          }
+        </ul>
+        @if (hasMore()) {
+          <ct-show-more />
+        }
+      } @else if (recipes() === null) {
+        <p class="message list-message" role="alert">
+          These recipes didn’t load. Try again in a bit.
+        </p>
+      } @else {
+        <div role="status" aria-busy="true">
+          <span class="ct-sr-only">Getting the recipes</span>
+          <ul class="grid" aria-hidden="true">
+            @for (n of placeholders; track n) {
+              <li>
+                <div class="ct-recipe-card card">
+                  <div class="ct-recipe-card__tile card__tile ct-skeleton"></div>
+                  <div class="ct-skeleton ct-skeleton--line" style="--w: 70%"></div>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    }
+  }
+</div>

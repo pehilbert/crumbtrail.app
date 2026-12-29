@@ -25,7 +25,7 @@ describe('what a guest can open', () => {
     return router.url;
   }
 
-  for (const url of ['/discover', '/discover?q=miso', '/recipes/abc']) {
+  for (const url of ['/discover', '/discover?q=miso', '/recipes/abc', '/users/abc']) {
     it(`opens ${url}`, async () => {
       expect(await landsOn(url)).toBe(url);
     });

@@ -3,6 +3,18 @@ import { HttpErrorResponse } from '@angular/common/http';
 /** Every API route lives under this prefix. In development, the dev server proxies `/api`. */
 export const API_BASE = '/api/v1';
 
+/** How many items the app asks for in one page of a paged list. */
+export const PAGE_SIZE = 20;
+
+/** What every paged response has, beside the list itself. */
+export interface ApiPage {
+  page: number;
+  pageStartRecord: number;
+  pageEndRecord: number;
+  pageRecords: number;
+  totalRecords: number;
+}
+
 /** Nest's standard error body. */
 interface ApiErrorBody {
   statusCode: number;

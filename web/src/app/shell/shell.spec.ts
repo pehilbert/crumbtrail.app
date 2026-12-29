@@ -15,6 +15,13 @@ describe('currentTabs', () => {
 
   it('keeps Discover current on a recipe opened from it', () => {
     expect(currentTabs('/recipes/abc', 'Discover')).toEqual({ recipes: null, discover: 'true' });
+    expect(currentTabs('/recipes/abc', '@minaeats').discover).toBe('true');
+  });
+
+  it('keeps Discover current on a public profile, however it was opened', () => {
+    for (const from of [null, 'Discover', 'Recipe']) {
+      expect(currentTabs('/users/abc', from)).toEqual({ recipes: null, discover: 'true' });
+    }
   });
 
   it('leaves New recipe and other screens alone', () => {
