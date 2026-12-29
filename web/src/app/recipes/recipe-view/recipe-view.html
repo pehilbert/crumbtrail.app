@@ -18,7 +18,7 @@
         <span class="back__label">{{ from }}</span>
       </button>
     } @else {
-      <a class="back" routerLink="/recipes">
+      <a class="back" [routerLink]="signedIn() ? '/recipes' : '/discover'">
         <svg
           aria-hidden="true"
           width="20"
@@ -32,7 +32,7 @@
         >
           <path d="M15 18l-6-6 6-6" />
         </svg>
-        <span class="back__label">My recipes</span>
+        <span class="back__label">{{ signedIn() ? 'My recipes' : 'Discover' }}</span>
       </a>
     }
     <span class="aside" aria-hidden="true">crumbtrail</span>
@@ -85,7 +85,11 @@
             Back to {{ from }}
           </button>
         } @else {
-          <a class="ct-btn ct-btn--outline ct-btn--sm" routerLink="/recipes">Back to my recipes</a>
+          <a
+            class="ct-btn ct-btn--outline ct-btn--sm"
+            [routerLink]="signedIn() ? '/recipes' : '/discover'"
+            >{{ signedIn() ? 'Back to my recipes' : 'Back to Discover' }}</a
+          >
         }
       </div>
     }

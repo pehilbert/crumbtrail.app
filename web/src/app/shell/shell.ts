@@ -10,11 +10,13 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+import { AuthService } from '../core/auth/auth.service';
 import { cameFrom } from '../recipes/came-from';
 
 /**
- * The signed-in layout: a top bar on desktop and a floating tab bar on mobile. Routes with
- * `data: { hideTabBar: true }` (full-screen forms) hide the tab bar.
+ * The app layout. Signed in: a top bar on desktop and a floating tab bar on mobile, where routes
+ * with `data: { hideTabBar: true }` (full-screen forms) hide the tab bar. Guests get a top bar
+ * with a way to log in, at every width.
  */
 @Component({
   selector: 'app-shell',
@@ -25,6 +27,7 @@ import { cameFrom } from '../recipes/came-from';
 export class Shell {
   private readonly router = inject(Router);
   private readonly location = inject(Location);
+  protected readonly signedIn = inject(AuthService).isSignedIn;
 
   private readonly navigated = this.router.events.pipe(
     filter((event) => event instanceof NavigationEnd),

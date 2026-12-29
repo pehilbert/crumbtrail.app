@@ -44,7 +44,8 @@ The API does the matching: title, tags and description, best match first, allowi
 
 ## Navigation
 
-- **Route:** `/discover`, titled "Discover · crumbtrail", inside the app shell, so behind `signedInGuard`. Code goes in `src/app/discover/`.
+- **Route:** `/discover`, titled "Discover · crumbtrail", inside the app shell. It has no guard, so guests can use it. Code goes in `src/app/discover/`.
+- **Guests:** the login page links here ("Just browsing? Discover recipes as a guest"). `/recipes/:id` is open to them too, so they can read what they find; the API only gives them public recipes. Instead of the tab bar and nav pills, the shell shows them a top bar at every width, with the wordmark (to Discover) and "Log in". On a recipe, the plain back link says "Discover" rather than "My recipes". "Add the recipe" on the no-match state leads to the login screen. There are no mockups for the guest view.
 - **Mobile tab bar:** a fifth tab with a compass icon, between Recipes and New recipe, with `aria-label="Discover"`. Copy the icon from the mockup.
 - **Desktop top bar:** a "Discover" pill between "My recipes" and "Journal".
 - Login still lands on the library.
@@ -168,3 +169,4 @@ Unit tests (Vitest) for:
 - Coming back: a search updates the URL without a router navigation; opening `/discover?q=miso` searches straight away.
 - The recipe page: the back control and the highlighted tab, with `from` and without it.
 - The shell: Discover is current on `/discover`, in both the tab bar and the top bar.
+- Guests: `/discover` and `/recipes/:id` open signed out, and every other page in the shell asks for a login.

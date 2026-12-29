@@ -39,8 +39,10 @@ const settle = async () => {
 describe('recipe visibility and the way back', () => {
   let http: HttpTestingController;
   let harness: RouterTestingHarness;
+  const signedIn = signal(true);
 
   beforeEach(async () => {
+    signedIn.set(true);
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -56,7 +58,7 @@ describe('recipe visibility and the way back', () => {
         ),
         {
           provide: AuthService,
-          useValue: { user: signal({ id: 'u1', firstName: 'Sam' }) },
+          useValue: { user: signal({ id: 'u1', firstName: 'Sam' }), isSignedIn: signedIn },
         },
       ],
     });
@@ -147,6 +149,14 @@ describe('recipe visibility and the way back', () => {
   it('links back to the library unless it was opened from Discover', async () => {
     await open('/recipes/r1', recipe('Public'));
     expect(page().querySelector('a.back')!.textContent).toContain('My recipes');
+  });
+
+  it('sends a guest back to Discover, not to a library', async () => {
+    signedIn.set(false);
+    await open('/recipes/r1', recipe('Public'));
+    const back = page().querySelector('a.back')!;
+    expect(back.textContent).toContain('Discover');
+    expect(back.getAttribute('href')).toBe('/discover');
   });
 
   it('goes back in history when opened from Discover', async () => {

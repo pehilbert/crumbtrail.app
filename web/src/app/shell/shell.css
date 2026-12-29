@@ -1,7 +1,33 @@
-/* Mobile first: the floating tab bar. The top bar appears at the desktop breakpoint. */
+/* Mobile first: the floating tab bar. The top bar appears at the desktop breakpoint, or at any
+   width for guests, who have no tab bar. */
 
 .topbar {
   display: none;
+}
+
+.topbar--guest {
+  display: block;
+}
+
+.topbar__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) 28px;
+}
+
+.wordmark {
+  font: italic 700 28px/1 var(--font-display);
+  letter-spacing: -0.5px;
+  color: var(--cocoa);
+  text-decoration: none;
+}
+
+.topbar__spacer {
+  flex: 1;
 }
 
 .tabbar {
@@ -36,20 +62,7 @@
   }
 
   .topbar__inner {
-    max-width: 1280px;
-    margin: 0 auto;
     padding: var(--space-4) var(--space-8);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-4) 28px;
-  }
-
-  .wordmark {
-    font: italic 700 28px/1 var(--font-display);
-    letter-spacing: -0.5px;
-    color: var(--cocoa);
-    text-decoration: none;
   }
 
   .topbar__nav {

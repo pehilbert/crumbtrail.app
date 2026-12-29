@@ -60,6 +60,9 @@ export class RecipeView {
     return state.status === 'ready' ? state.recipe : null;
   });
 
+  /** Guests have no library, so their way back is to Discover. */
+  protected readonly signedIn = this.auth.isSignedIn;
+
   protected readonly isAuthor = computed(
     () => !!this.recipe() && this.recipe()!.author.id === this.auth.user()?.id,
   );
