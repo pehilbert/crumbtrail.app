@@ -6,12 +6,16 @@ import {
   Recipe,
   RecipeDto,
   RecipeInput,
+  RecipeSearchPage,
   RecipeSummary,
   RecipeSummaryDto,
   RecipeUpdate,
   toRecipe,
   toRecipeSummary,
 } from './recipe';
+
+/** How many search results come in one page. */
+export const SEARCH_PAGE_SIZE = 20;
 
 @Injectable({ providedIn: 'root' })
 export class RecipesService {
@@ -27,6 +31,15 @@ export class RecipesService {
   /** One recipe with its journal entries. 404 if it doesn't exist or was deleted. */
   get(id: string): Observable<Recipe> {
     return this.http.get<RecipeDto>(recipeUrl(id)).pipe(map(toRecipe));
+  }
+
+  /** Other people's public recipes that match, best match first. */
+  search(searchTerm: string, page: number): Observable<RecipeSearchPage> {
+    return this.http.post<RecipeSearchPage>(`${API_BASE}/recipes/search`, {
+      searchTerm,
+      page,
+      pageSize: SEARCH_PAGE_SIZE,
+    });
   }
 
   create(recipe: RecipeInput): Observable<Recipe> {

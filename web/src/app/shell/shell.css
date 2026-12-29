@@ -14,7 +14,7 @@
   margin: 0 auto;
 }
 
-/* The design system styles aria-current="page"; inside a recipe, the Recipes tab is "true". */
+/* The design system styles aria-current="page"; inside a recipe, its tab is "true". */
 .tabbar a[aria-current='true'] {
   background: var(--butter);
   color: var(--cocoa);

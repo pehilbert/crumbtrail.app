@@ -8,6 +8,8 @@ export interface Ingredient {
   adjective: string | null;
 }
 
+export type RecipeVisibility = 'Public' | 'Private';
+
 /** The fields every recipe response shares. */
 interface RecipeBase {
   id: string;
@@ -18,6 +20,7 @@ interface RecipeBase {
   timeEstimateMinutes: number | null;
   ingredients: Ingredient[];
   steps: string[];
+  visibility: RecipeVisibility;
   publishedAt: Date;
   editedAt: Date | null;
 }
@@ -41,10 +44,31 @@ export interface RecipeInput {
   timeEstimateMinutes: number | null;
   ingredients: Ingredient[];
   steps: string[];
+  visibility: RecipeVisibility;
 }
 
 /** PATCH /recipes/{id}: omitted fields stay unchanged; arrays replace the whole list. */
 export type RecipeUpdate = Partial<RecipeInput>;
+
+/** One result from POST /recipes/search: only what a card needs, so there are no dates. */
+export interface RecipeCard {
+  id: string;
+  author: { id: string; username: string };
+  title: string;
+  description: string | null;
+  tags: string[];
+  timeEstimateMinutes: number | null;
+}
+
+/** One page of POST /recipes/search. */
+export interface RecipeSearchPage {
+  page: number;
+  pageStartRecord: number;
+  pageEndRecord: number;
+  pageRecords: number;
+  totalRecords: number;
+  recipes: RecipeCard[];
+}
 
 type Dated<T> = Omit<T, 'publishedAt' | 'editedAt'> & {
   publishedAt: string;

@@ -48,6 +48,11 @@ export const routes: Routes = [
         loadComponent: () => import('./recipes/library/library').then((m) => m.Library),
       },
       {
+        path: 'discover',
+        title: 'Discover · crumbtrail',
+        loadComponent: () => import('./discover/discover').then((m) => m.Discover),
+      },
+      {
         path: 'recipes/new',
         title: 'New recipe · crumbtrail',
         data: { hideTabBar: true },

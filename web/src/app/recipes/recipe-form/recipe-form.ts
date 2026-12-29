@@ -26,7 +26,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { errorMessage } from '../../core/api';
 import { AuthService } from '../../core/auth/auth.service';
 import { formatAmount, parseQuantity, plural } from '../format';
-import { Ingredient, Recipe, RecipeInput, RecipeUpdate } from '../recipe';
+import { LockIcon } from '../../ui/lock-icon';
+import { Ingredient, Recipe, RecipeInput, RecipeUpdate, RecipeVisibility } from '../recipe';
 import { RecipesService } from '../recipes.service';
 import {
   LIMITS,
@@ -48,7 +49,7 @@ type LoadState = 'new' | 'loading' | 'ready' | 'missing' | 'forbidden' | 'error'
 
 @Component({
   selector: 'app-recipe-form',
-  imports: [ReactiveFormsModule, RouterLink, CdkDropList, CdkDrag, CdkDragHandle],
+  imports: [ReactiveFormsModule, RouterLink, CdkDropList, CdkDrag, CdkDragHandle, LockIcon],
   templateUrl: './recipe-form.html',
   styleUrl: './recipe-form.css',
 })
@@ -84,6 +85,7 @@ export class RecipeForm implements OnInit {
     description: ['', Validators.maxLength(LIMITS.description)],
     hours: [''],
     minutes: [''],
+    visibility: this.fb.control<RecipeVisibility>('Public'),
   });
 
   /** "05" reads as an example only while hours are empty; with hours set, minutes may be 0. */
@@ -383,6 +385,7 @@ export class RecipeForm implements OnInit {
       steps: this.steps()
         .map((step) => step.value.trim())
         .filter(Boolean),
+      visibility: form.visibility,
     };
   }
 
@@ -413,6 +416,7 @@ export class RecipeForm implements OnInit {
       description: recipe.description ?? '',
       hours: minutes ? String(Math.floor(minutes / 60) || '') : '',
       minutes: minutes ? String(minutes % 60 || '') : '',
+      visibility: recipe.visibility,
     });
     this.tags.set([...recipe.tags]);
     this.ingredients.set(recipe.ingredients.map((value) => ({ key: this.nextKey++, value })));

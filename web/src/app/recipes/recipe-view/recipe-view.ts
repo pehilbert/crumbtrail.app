@@ -1,10 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { Location } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { noteClass } from '../../journals/journal';
+import { LockIcon } from '../../ui/lock-icon';
+import { cameFrom } from '../came-from';
 import { formatAmount, formatMinutes, formatShortDate, plural } from '../format';
 import { Recipe, tileClass, tileColor } from '../recipe';
 import { RecipesService } from '../recipes.service';
@@ -17,13 +20,17 @@ type State =
 
 @Component({
   selector: 'app-recipe-view',
-  imports: [RouterLink],
+  imports: [RouterLink, LockIcon],
   templateUrl: './recipe-view.html',
   styleUrl: './recipe-view.css',
 })
 export class RecipeView {
   private readonly recipes = inject(RecipesService);
   private readonly auth = inject(AuthService);
+  private readonly location = inject(Location);
+
+  /** Where the recipe was opened from, if the link said so. Then "back" goes back there. */
+  protected readonly from = cameFrom(this.location);
 
   /** From the route's `:id`. */
   readonly id = input.required<string>();
@@ -64,4 +71,8 @@ export class RecipeView {
   protected readonly formatMinutes = formatMinutes;
   protected readonly formatDate = (date: Date) => formatShortDate(date);
   protected readonly plural = plural;
+
+  protected back(): void {
+    this.location.back();
+  }
 }

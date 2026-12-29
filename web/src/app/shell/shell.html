@@ -5,9 +5,16 @@
       <a
         class="pill"
         routerLink="/recipes"
-        [class.pill--active]="recipesCurrent()"
-        [attr.aria-current]="recipesCurrent()"
+        [class.pill--active]="current().recipes"
+        [attr.aria-current]="current().recipes"
         >My recipes</a
+      >
+      <a
+        class="pill"
+        routerLink="/discover"
+        [class.pill--active]="current().discover"
+        [attr.aria-current]="current().discover"
+        >Discover</a
       >
       <a
         class="pill"
@@ -63,7 +70,7 @@
 
 @if (!hideTabBar()) {
   <nav class="ct-tabbar tabbar" aria-label="Main">
-    <a routerLink="/recipes" [attr.aria-current]="recipesCurrent()" aria-label="Recipes">
+    <a routerLink="/recipes" [attr.aria-current]="current().recipes" aria-label="Recipes">
       <svg
         aria-hidden="true"
         width="22"
@@ -78,6 +85,22 @@
         <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z" />
         <path d="M4 19V5" />
         <path d="M9 7h6" />
+      </svg>
+    </a>
+    <a routerLink="/discover" [attr.aria-current]="current().discover" aria-label="Discover">
+      <svg
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z" />
       </svg>
     </a>
     <a
