@@ -1,69 +1,86 @@
-<header class="topbar">
-  <div class="topbar__inner">
-    <a class="wordmark" routerLink="/recipes">crumbtrail</a>
-    <nav class="topbar__nav" aria-label="Main">
+@if (signedIn()) {
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="wordmark" routerLink="/recipes">crumbtrail</a>
+      <nav class="topbar__nav" aria-label="Main">
+        <a
+          class="pill"
+          routerLink="/recipes"
+          [class.pill--active]="current().recipes"
+          [attr.aria-current]="current().recipes"
+          >My recipes</a
+        >
+        <a
+          class="pill"
+          routerLink="/discover"
+          [class.pill--active]="current().discover"
+          [attr.aria-current]="current().discover"
+          >Discover</a
+        >
+        <a
+          class="pill"
+          routerLink="/journal"
+          routerLinkActive="pill--active"
+          ariaCurrentWhenActive="page"
+          >Journal</a
+        >
+      </nav>
+      <div class="topbar__spacer"></div>
+      <a class="ct-btn ct-btn--sm" routerLink="/recipes/new">
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        New recipe
+      </a>
       <a
-        class="pill"
-        routerLink="/recipes"
-        [class.pill--active]="recipesCurrent()"
-        [attr.aria-current]="recipesCurrent()"
-        >My recipes</a
-      >
-      <a
-        class="pill"
-        routerLink="/journal"
-        routerLinkActive="pill--active"
+        class="profile-btn"
+        routerLink="/profile"
+        routerLinkActive="profile-btn--active"
         ariaCurrentWhenActive="page"
-        >Journal</a
+        aria-label="Profile"
       >
-    </nav>
-    <div class="topbar__spacer"></div>
-    <a class="ct-btn ct-btn--sm" routerLink="/recipes/new">
-      <svg
-        aria-hidden="true"
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.4"
-        stroke-linecap="round"
-      >
-        <path d="M12 5v14M5 12h14" />
-      </svg>
-      New recipe
-    </a>
-    <a
-      class="profile-btn"
-      routerLink="/profile"
-      routerLinkActive="profile-btn--active"
-      ariaCurrentWhenActive="page"
-      aria-label="Profile"
-    >
-      <svg
-        aria-hidden="true"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      >
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-      </svg>
-    </a>
-  </div>
-</header>
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+        </svg>
+      </a>
+    </div>
+  </header>
+} @else {
+  <header class="topbar topbar--guest">
+    <div class="topbar__inner">
+      <a class="wordmark" routerLink="/discover">crumbtrail</a>
+      <div class="topbar__spacer"></div>
+      <a class="ct-btn ct-btn--sm" routerLink="/login">Log in</a>
+    </div>
+  </header>
+}
 
 <main>
   <router-outlet />
 </main>
 
-@if (!hideTabBar()) {
+@if (signedIn() && !hideTabBar()) {
   <nav class="ct-tabbar tabbar" aria-label="Main">
-    <a routerLink="/recipes" [attr.aria-current]="recipesCurrent()" aria-label="Recipes">
+    <a routerLink="/recipes" [attr.aria-current]="current().recipes" aria-label="Recipes">
       <svg
         aria-hidden="true"
         width="22"
@@ -78,6 +95,22 @@
         <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z" />
         <path d="M4 19V5" />
         <path d="M9 7h6" />
+      </svg>
+    </a>
+    <a routerLink="/discover" [attr.aria-current]="current().discover" aria-label="Discover">
+      <svg
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z" />
       </svg>
     </a>
     <a

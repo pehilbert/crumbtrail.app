@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
+import { LockIcon } from '../../ui/lock-icon';
 import { formatMinutes, plural } from '../format';
 import { RecipeSummary, tileClass } from '../recipe';
 import { RecipesService } from '../recipes.service';
@@ -12,7 +13,7 @@ const TAG_FILTERS = 6;
 
 @Component({
   selector: 'app-library',
-  imports: [RouterLink],
+  imports: [RouterLink, LockIcon],
   templateUrl: './library.html',
   styleUrl: './library.css',
 })

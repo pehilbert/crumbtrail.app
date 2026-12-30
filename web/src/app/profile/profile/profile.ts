@@ -19,13 +19,15 @@ import { retryAfter } from '../../core/retry-after';
 import { UsersService } from '../../core/users/users.service';
 import { tileClass } from '../../recipes/recipe';
 import { RecipesService } from '../../recipes/recipes.service';
+import { VerifiedTag } from '../../ui/verified-tag';
+import { formatJoined } from '../joined';
 
 /** The API sends each user at most one verification email per this many seconds. */
 const RESEND_SECONDS = 30;
 
 @Component({
   selector: 'app-profile',
-  imports: [RouterLink],
+  imports: [RouterLink, VerifiedTag],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -55,9 +57,7 @@ export class Profile {
 
   protected readonly joined = computed(() => {
     const date = this.user()?.joinDate;
-    if (!date) return '';
-    const month = date.toLocaleDateString('en-US', { month: 'short' });
-    return `${month} ’${String(date.getFullYear()).slice(-2)}`;
+    return date ? formatJoined(date) : '';
   });
 
   protected readonly confirmingDeactivate = signal(false);

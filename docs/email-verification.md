@@ -72,6 +72,8 @@ If this fetch fails, ignore it and keep the cached user. It must never turn a su
 
 ### Verified tag
 
+Shown on the user's own profile and on [public profiles](public-profile.md) (`ct-verified-tag` in `ui/`).
+
 When `emailVerified` is true, show a pill after the pronouns: a check icon and "email verified", on `--tile-sage`, the same size as the pronouns pill. The icon is `aria-hidden`. Show nothing in its place when the user isn't verified. The row already wraps, for long usernames.
 
 It says "email verified" rather than "verified" because it only means the user controls that address, not that anyone checked who they are.

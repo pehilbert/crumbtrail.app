@@ -1,3 +1,5 @@
+import { ApiPage } from '../api';
+
 /** A user's public profile. */
 export interface PublicProfile {
   id: string;
@@ -23,8 +25,31 @@ export interface ProfileUpdate {
   pronouns?: string | null;
 }
 
-/** The profile as the API sends it, with ISO date strings. */
+/** One result from POST /users/search: only what a card needs, so there are no dates. */
+export interface UserCard {
+  id: string;
+  username: string;
+  firstName: string;
+  lastName: string;
+  pronouns: string | null;
+  /** How many recipes they've shared. */
+  recipeCount: number;
+  /** The newest 3 of those, newest first. */
+  recentRecipes: { id: string; title: string }[];
+}
+
+/** One page of POST /users/search. */
+export interface UserSearchPage extends ApiPage {
+  users: UserCard[];
+}
+
+/** The profiles as the API sends them, with ISO date strings. */
+export type PublicProfileDto = Omit<PublicProfile, 'joinDate'> & { joinDate: string };
 export type PrivateProfileDto = Omit<PrivateProfile, 'joinDate'> & { joinDate: string };
+
+export function toPublicProfile(dto: PublicProfileDto): PublicProfile {
+  return { ...dto, joinDate: new Date(dto.joinDate) };
+}
 
 export function toPrivateProfile(dto: PrivateProfileDto): PrivateProfile {
   return { ...dto, joinDate: new Date(dto.joinDate) };
